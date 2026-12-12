@@ -1,0 +1,118 @@
+# ==============================================================================
+# EXAMPLE MirrorMaker 2 config (dedicated mode), ready to read top to bottom.
+#
+# What it does: copies 3 topics from cluster "source" to cluster "target", keeps the topic
+# names identical, and translates consumer-group offsets so consumers can move to the target.
+#
+# Run it with the Kafka binaries (scripts/install-kafka.sh installs them):
+#   /opt/kafka/bin/connect-mirror-maker.sh /opt/kafka/config/mm2.properties
+# In this repo you normally do NOT write this file by hand: the real configs are the templates
+# in mm2/*/ and scripts/install-mm2.sh renders and installs them from inventory/inventory.env.
+# Use this file to learn the settings or to start a new pipeline. Every tuned value is
+# explained in docs/TUNING.md.
+#
+# Hostnames and topic names below are placeholders.
+# ==============================================================================
+
+# ---- 1. Clusters ------------------------------------------------------------
+# Aliases used in every other setting ("source->target..." etc.)
+clusters=source,target
+source.bootstrap.servers=b-1.source.example.internal:9092,b-2.source.example.internal:9092,b-3.source.example.internal:9092
+target.bootstrap.servers=b-1.target.example.internal:9092,b-2.target.example.internal:9092,b-3.target.example.internal:9092
+
+# Security: plaintext here. For TLS (e.g. MSK port 9094) add, per cluster:
+#   source.security.protocol=SSL
+#   target.security.protocol=SSL
+# For SASL/SCRAM or IAM add the matching sasl.* settings with the same "source." / "target."
+# prefix. Never commit passwords: keep them in a file only root can read.
+
+# ---- 2. Direction -----------------------------------------------------------
+# One-way copy source -> target. The reverse flow is off, and so are its heartbeats
+# (otherwise MM2 writes a heartbeats topic into the source cluster).
+source->target.enabled=true
+target->source.enabled=false
+target->source.emit.heartbeats.enabled=false
+
+# ---- 3. Which topics --------------------------------------------------------
+# A comma-separated list of regexes; each must match the WHOLE topic name.
+# A dot in a topic name must be escaped: write "\\." here (Java turns it into "\." = a literal
+# dot). Without it "app.orders" would also match "app_orders" or "appXorders".
+# scripts/mm2-topic-escape.sh <topic> prints the escaped form;
+# scripts/mm2-config-check.py <file> validates the list.
+source->target.topics= \
+    app\\.events\\.orders, \
+    app\\.events\\.payments, \
+    app\\.logs\\.web
+# Never copy internal or MM2 topics, even if a pattern above is widened later
+source->target.topics.exclude=.*[\\-\\.]internal, .*\\.replica, __.*
+# Pick up a listed topic that is created later (checked every 5 min)
+source->target.refresh.topics.enabled=true
+source->target.refresh.topics.interval.seconds=300
+
+# Copy topic configs (retention, cleanup.policy, ...) to the target
+source->target.sync.topic.configs.enabled=true
+# ACLs are managed separately on the target
+source->target.sync.topic.acls.enabled=false
+
+# ---- 4. Topic names on the target -------------------------------------------
+# Keep names identical ("app.events.orders" stays "app.events.orders").
+# Without this MM2 writes to "source.app.events.orders" (DefaultReplicationPolicy).
+replication.policy.class=org.apache.kafka.connect.mirror.IdentityReplicationPolicy
+
+# ---- 5. Parallelism ---------------------------------------------------------
+# One task copies a share of the partitions. More tasks than partitions do nothing.
+# Rule of thumb: total partitions of the listed topics, capped by the host's CPU
+# (4 vCPU handled ~32 tasks in our setup). See docs/TUNING.md#tasksmax.
+tasks.max=8
+
+# ---- 6. Consumer groups and offsets ----------------------------------------
+# Translate committed offsets of these groups so a consumer can switch to the target and
+# continue where it stopped (only for the topics listed above).
+source->target.groups=.*
+source->target.groups.exclude=console-consumer-.*, connect-.*, __.*
+source->target.refresh.groups.enabled=true
+source->target.refresh.groups.interval.seconds=300
+sync.group.offsets.enabled=true
+sync.group.offsets.interval.seconds=60
+emit.checkpoints.enabled=true
+emit.checkpoints.interval.seconds=60
+emit.heartbeats.enabled=true
+emit.heartbeats.interval.seconds=5
+# Keep MM2's offset-sync bookkeeping on the target, so nothing is written to the source
+offset-syncs.topic.location=target
+# Short history: after every restart MM2 re-reads this whole topic (docs/PROBLEMS-AND-FIXES.md #9)
+offset-syncs.topic.retention.ms=21600000
+
+# ---- 7. MM2 internal topics -------------------------------------------------
+# Created by MM2 on first start; 3 replicas for a 3-broker cluster
+replication.factor=3
+checkpoints.topic.replication.factor=3
+heartbeats.topic.replication.factor=3
+offset-syncs.topic.replication.factor=3
+offset.storage.replication.factor=3
+status.storage.replication.factor=3
+config.storage.replication.factor=3
+
+# ---- 8. Producer (writes to the target): safe and batched -------------------
+target.producer.acks=all
+target.producer.enable.idempotence=true
+target.producer.compression.type=lz4
+target.producer.batch.size=524288
+target.producer.linger.ms=50
+# Per task: tasks.max x buffer.memory must fit well inside the heap (KAFKA_HEAP_OPTS)
+target.producer.buffer.memory=67108864
+target.producer.max.request.size=10485760
+
+# ---- 9. Consumer (reads the source): for a long, high-latency link -----------
+# Only needed when MM2 and the source are far apart (e.g. another region, ~200 ms).
+# On a local link you can delete this block.
+source.consumer.receive.buffer.bytes=-1
+source.consumer.fetch.max.bytes=52428800
+source.consumer.max.partition.fetch.bytes=20971520
+source.consumer.max.poll.records=5000
+source.consumer.request.timeout.ms=120000
+source.admin.request.timeout.ms=120000
+
+# ---- 10. Errors --------------------------------------------------------------
+errors.log.enable=true
+errors.log.include.messages=true

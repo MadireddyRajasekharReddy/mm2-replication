@@ -11,8 +11,9 @@ Before and after any change: `sudo scripts/mm2-health.sh`.
 
 ## Set up a fresh host
 
-1. Kafka in `KAFKA_HOME` (connect-mirror-maker.sh, kafka-get-offsets.sh), java, python3 ≥ 3.7,
-   and network access from the host to both clusters.
+1. Java 17, python3 ≥ 3.7 and network access from the host to both clusters. Kafka binaries in
+   `KAFKA_HOME`: `sudo scripts/install-kafka.sh` (or `setup-all.sh --with-kafka`), see
+   docs/KAFKA-INSTALL.md.
 2. `cp inventory/inventory.env.example inventory/inventory.env` and fill in the real values.
    On a host that already runs MM2, set the role's `MM2_*_UNIT` and `MM2_*_CONF` to the unit and
    config file it runs now (`systemctl list-units --all | grep -i mm2`, `pgrep -af MirrorMaker`).

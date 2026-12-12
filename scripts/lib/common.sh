@@ -67,6 +67,7 @@ setup_build() {
       BUILD_DIR=$ROOT/build
     fi
   fi
+  mkdir -p "$BUILD_DIR"
   export BUILD_DIR
 }
 
