@@ -1,7 +1,7 @@
 # ==============================================================================
 # MirrorMaker 2 - pipeline "ec2"
 # Source: self-managed EC2 Kafka (account A)  --->  Target: self-managed EC2 Kafka (region B)
-# Host:   ${MM2_EC2_HOST}   unit: mm2.service   live path: /opt/kafka/config/mm2.properties
+# Host:   ${MM2_EC2_HOST}   unit: ${MM2_EC2_UNIT}   live path: ${KAFKA_HOME}/config/${MM2_EC2_CONF}
 #
 # Fixed allow list (topic names below are EXAMPLES): only the topics listed are copied.
 # NEW source topics are NOT picked up automatically - add them here

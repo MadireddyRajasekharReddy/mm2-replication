@@ -1,7 +1,7 @@
 # ==============================================================================
 # MirrorMaker 2 - pipeline "msk" (main instance)
 # Source: AWS MSK in region A  --->  Target: AWS MSK in region B (~200 ms RTT)
-# Host:   ${MM2_MAIN_HOST}   unit: mm2.service   live path: /opt/kafka/config/mm2.properties
+# Host:   ${MM2_MAIN_HOST}   unit: ${MM2_MAIN_UNIT}   live path: ${KAFKA_HOME}/config/${MM2_MAIN_CONF}
 # Only an approved list of topics is replicated (the topic names below are EXAMPLES).
 # The high-volume log topics are NOT here: they run on the dedicated "logs"
 # instance (mm2/msk-logs/) so their backlog cannot slow these topics down.

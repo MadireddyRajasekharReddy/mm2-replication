@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # mm2-health.sh - quick health check on an MM2 host. Read-only, safe to run any time.
-#   sudo ./mm2-health.sh            # auto-detects mm2.service / mm2-logs.service
+#   sudo ./mm2-health.sh            # finds every systemd unit that runs connect-mirror-maker
 # Checks the problems we actually hit (see docs/PROBLEMS-AND-FIXES.md):
 #   #1 more than one MM2 JVM running on the host (duplicate run)
 #   #4 stray background copies of the monitor scripts (load 110 incident)
@@ -16,10 +16,12 @@ ok()   { printf '  OK   %s\n' "$*"; }
 echo "== $(hostname) $(date '+%F %T %Z')"
 
 echo "== MM2 processes"
-UNITS=$(systemctl list-units --type=service --no-legend 2>/dev/null | awk '{print $1}' | grep -E '^mm2(-logs)?\.service$' || true)
+# every loaded unit whose ExecStart runs connect-mirror-maker (whatever it is called)
+UNITS=$(for u in $(systemctl list-units --type=service --all --no-legend --plain 2>/dev/null | awk '{print $1}'); do
+  systemctl cat "$u" 2>/dev/null | grep -c connect-mirror-maker >/dev/null && echo "$u"; done || true)
 for u in $UNITS; do printf '  %-22s %s\n' "$u" "$(systemctl is-active "$u")"; done
 N=$(pgrep -fc 'org.apache.kafka.connect.mirror.MirrorMaker' || true)
-NU=$(echo "$UNITS" | grep -c . || true)
+NU=0; for u in $UNITS; do systemctl is-active -q "$u" && NU=$((NU + 1)); done   # active units only
 if [ "${N:-0}" -gt "${NU:-0}" ]; then
   warn "$N MirrorMaker JVMs but $NU systemd unit(s): a manual/duplicate run is active:"
   pgrep -fa 'org.apache.kafka.connect.mirror.MirrorMaker' | cut -c1-200 | sed 's/^/       /'
@@ -41,7 +43,7 @@ echo "== Errors in the last 15 min"
 for u in $UNITS; do
   e=$(journalctl -u "$u" --since "-15 min" 2>/dev/null | grep -c ' ERROR ' || true)
   ra=$(journalctl -u "$u" --since "-15 min" 2>/dev/null | grep -c 'remote.storage.enable' || true)
-  [ "${e:-0}" -gt 0 ] && warn "$u: $e ERROR lines ($ra of them are the harmless remote.storage.enable config-sync)" || ok "$u: no ERROR lines"
+  if [ "${e:-0}" -gt 0 ]; then warn "$u: $e ERROR lines ($ra of them are the harmless remote.storage.enable config-sync)"; else ok "$u: no ERROR lines"; fi
 done
 
 echo "== JMX exporter :$JMX_PORT_EXP"

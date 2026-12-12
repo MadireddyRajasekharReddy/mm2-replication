@@ -4,11 +4,12 @@
 #   scripts/render.sh path/a.tmpl ... # renders only those
 # Only variables defined in the inventory are replaced; any other "$" text is left alone
 # (MM2 regexes, Prometheus {{ $labels }} etc. are safe).
+# INVENTORY=<file> and BUILD_DIR=<dir> override the defaults (inventory/inventory.env, build/).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 INV=${INVENTORY:-$ROOT/inventory/inventory.env}
 [ -f "$INV" ] || { echo "missing $INV (cp inventory/inventory.env.example inventory/inventory.env)"; exit 1; }
-OUT=$ROOT/build
+OUT=${BUILD_DIR:-$ROOT/build}
 mkdir -p "$OUT"
 cd "$ROOT"
 if [ $# -gt 0 ]; then FILES=("$@"); else mapfile -t FILES < <(find . -name '*.tmpl' -not -path './build/*' | sort); fi

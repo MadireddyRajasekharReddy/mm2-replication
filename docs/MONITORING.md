@@ -9,7 +9,9 @@ node_exporter (if present)                                :9100 ─┘
 ## 1. JMX exporter (:9404) - all MM2 hosts
 
 `exporters/jmx/mm2-standalone.yml`, unit `mm2-exporter.service` (separate small JVM, 256 MB).
-Installed by `exporters/jmx/install-mm2-jmx-exporter.sh` (detects the MM2 unit and its JMX port).
+Installed by `exporters/jmx/install-mm2-jmx-exporter.sh` (or `scripts/setup-all.sh`): ports from
+the inventory (`MM2_JMX_PORT`, `JMX_EXPORTER_PORT`), jar checked against `JMX_EXPORTER_SHA1`,
+`--jar FILE` for hosts without internet.
 
 | Metric | Labels | Meaning |
 |---|---|---|
@@ -60,14 +62,11 @@ PROBLEMS #10) and one lag-exporter job. Alerts: `prometheus/alerts/mm2-alerts.ym
 
 | File | uid | Title | Notes |
 |---|---|---|---|
-| mm2-replication.json | `mm2-replication` | MM2 Replication | overview: throughput, tasks, errors, JVM, per-pipeline |
+| mm2-replication.json | `mm2-replication` | MM2 Replication | overview: throughput, tasks, errors, JVM, per-pipeline, catch-up ETA |
 | mm2-topic-report.json | `mm2-topic-report` | MM2 Topic Report | one row per topic with STATUS; click → partitions |
-| mm2-partitions.json | `mm2-partitions` | MM2 Partitions | every partition of the chosen topic |
-| mm2-lag-topics.json | `mm2-lag-topics` | MM2 topic report (source → target) | first version, kept separate; links to mm2-lag-partitions |
-| mm2-lag-partitions.json | `mm2-lag-partitions` | MM2 partitions of a topic | drill-down for the above |
+| mm2-partitions.json | `mm2-partitions` | MM2 Partitions | every partition of the chosen topic, with ETA |
 
-The three `mm2-replication/-topic-report/-partitions` dashboards are the main ones. **Keep their
-uids**: they link to each other by uid. Their datasource uid is the placeholder
+**Keep the uids**: the three dashboards link to each other by uid. Their datasource uid is the placeholder
 `PROMETHEUS_DS_UID`; `grafana/import-dashboards.sh` replaces it with `GRAFANA_DS_UID` from the inventory.
 
 STATUS codes in the topic report: 10 SRC ONLY MISSING ON TARGET, 9 MM2 NOT REPORTING

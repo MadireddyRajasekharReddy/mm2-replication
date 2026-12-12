@@ -1,8 +1,8 @@
 # ==============================================================================
 # MirrorMaker 2 - pipeline "msk", DEDICATED instance for 4 high-volume log topics
 # Source alias "logs" = AWS MSK region A   --->   Target = AWS MSK region B
-# Host:   ${MM2_LOGS_HOST}   unit: mm2-logs.service
-# Live path: /opt/kafka/config/mm2-logs.properties
+# Host:   ${MM2_LOGS_HOST}   unit: ${MM2_LOGS_UNIT}
+# Live path: ${KAFKA_HOME}/config/${MM2_LOGS_CONF}
 #
 # Generic template: values come from the running instance's startup log
 # (ConsumerConfig / ProducerConfig dumps). Settings marked TODO were not confirmed;

@@ -1,5 +1,5 @@
 # /etc/systemd/system/mm2-exporter.service (written by install-mm2-jmx-exporter.sh)
-# After= is mm2-logs.service on the logs host.
+# Example only: the installer writes After=<the host's MM2 unit> (MM2_*_UNIT in the inventory).
 [Unit]
 Description=Prometheus JMX exporter for MirrorMaker 2 (port 9404)
 After=mm2.service

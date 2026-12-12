@@ -49,38 +49,45 @@ Check the config topic by hand:
 ```
 
 ## Install (one host per pipeline: msk on the logs host, ec2 on the ec2 host)
+`scripts/setup-all.sh --role msk-logs|ec2` installs it as its last step. On its own:
 ```
 # on the host, from a checkout of this repo
-cp inventory/inventory.env.example inventory/inventory.env   # edit if needed
-scripts/render.sh
-sudo exporters/lag-exporter/install-mm2-lag-exporter.sh msk         # or: ec2
+cp inventory/inventory.env.example inventory/inventory.env   # fill in
+sudo exporters/lag-exporter/install-mm2-lag-exporter.sh --pipeline msk --dry-run   # or: ec2
+sudo exporters/lag-exporter/install-mm2-lag-exporter.sh --pipeline msk
 curl -s localhost:9405/table          # same table as scripts/mm2-partition-lag.sh
 curl -s localhost:9405/metrics | head
 ```
-Dry run without systemd: `sudo env $(grep -v ^# build/exporters/lag-exporter/mm2-lag-exporter.env | xargs) python3 exporters/lag-exporter/mm2_lag_exporter.py --once --twice`
+The installer renders the env file from the inventory, validates it (required settings, both
+brokers reachable, Kafka CLI, python ≥ 3.7, port free), installs only changed files, restarts
+the exporter only if something changed, and ends with a `/metrics` health check
+(exit 0 OK, 2 warnings, other = failed). Safe to re-run.
 
-Settings: `/etc/mm2-lag-exporter.env`, then `systemctl restart mm2-lag-exporter`.
-Examples:
+One collection without systemd (prints the table and metrics):
+`sudo env $(grep -v ^# build/exporters/lag-exporter/mm2-lag-exporter.env | xargs) python3 exporters/lag-exporter/mm2_lag_exporter.py --once --twice`
+
+Settings come from `inventory/inventory.env` (`MM2LAG_MSK_*`, `MM2LAG_EC2_*`, brokers, port) and
+the env templates here. Change them there and re-run the installer: it diffs, backs up and
+replaces `/etc/mm2-lag-exporter.env` (hand edits on the host do not survive a re-run).
+Examples (inventory):
 ```
-MM2LAG_TOPICS=all
-MM2LAG_TS_TOPICS=app.logs.topic-b,<other heavy topic>
+MM2LAG_MSK_TOPICS=all
+MM2LAG_MSK_TS_TOPICS=app.logs.topic-b,<other heavy topic>
 ```
 Logs: `journalctl -u mm2-lag-exporter -f`
 
 ## Prometheus / Grafana
 * Scrape jobs: `prometheus/scrape-configs.yml.tmpl`.
-* Dashboards (Grafana, Dashboards, New, Import, pick the Prometheus datasource), import BOTH:
-  `grafana/dashboards/mm2-lag-topics.json` (uid `mm2-lag-topics`, the aggregated page) and
-  `grafana/dashboards/mm2-lag-partitions.json` (uid `mm2-lag-partitions`, the drill-down page). Keep the uids: the
-  click-through link uses them.
-  - Health row: JMX exporters up (expects 3), lag exporter up/fresh, topics with no MM2 data, topics > 10 min.
-  - Topic report: one row per topic, averages across its partitions, from the MM2 JMX exporter (:9404,
-    all topics, no extra cost) plus TS_LAG / BAD_PARTS from :9405 where collected.
-    STATUS = worst of avg replication latency and TS lag: OK < 60 s, WARN 60 s to 10 min, CRITICAL > 10 min,
-    NO MM2 DATA = topic exists (seen by :9405) but MM2 reports no metrics for it (MM2 down, topic not replicated).
-    For NO MM2 DATA to cover every topic, set `MM2LAG_TOPICS=all` in the lag exporter.
+* Dashboards: import all three from `grafana/dashboards/` with `grafana/import-dashboards.sh`
+  (see `docs/MONITORING.md` §4). The lag exporter's metrics (`mm2lag_*`) feed the topic report
+  (`mm2-topic-report`) and the partitions page (`mm2-partitions`). Keep the uids: the
+  click-through links use them.
+  - Topic report: health tiles (JMX exporters up, lag exporters up, topics MM2 reports / does not
+    report, topics missing on target) and one row per topic on source or target, from the MM2 JMX
+    exporter (:9404) plus the :9405 columns where collected. STATUS codes: `docs/MONITORING.md` §4.
+    For "MM2 not reporting" to cover every topic, set `MM2LAG_TOPICS=all` in the lag exporter.
   - Click a topic name: the partitions dashboard opens with `$topic` set and shows
-    every partition of it (JMX latency, record age, rate, records lag, plus the :9405 SRC/DST/TS columns).
+    every partition of it (JMX latency, record age, rate, records lag, ETA, plus the :9405 SRC/DST/TS columns).
 
 Metric names come from the JMX rules in exporters/jmx/mm2-standalone.yml (check with
 `curl -s localhost:9404/metrics | grep -E '^mm2_(source|consumer)_' | cut -d'{' -f1 | sort -u`):

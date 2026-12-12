@@ -43,8 +43,9 @@ exporters/
   lag-exporter/   mm2_lag_exporter.py, env templates, install script, README
 prometheus/       scrape-configs.yml.tmpl, pipeline-relabel.yml.tmpl, alerts/mm2-alerts.yml
 grafana/          dashboards/*.json, provisioning/, import-dashboards.sh, export-dashboards.sh
-scripts/          render.sh, install-mm2.sh, mm2-config-check.py, mm2-topic-escape.sh,
-                  mm2-health.sh, mm2-partition-lag.sh
+scripts/          setup-all.sh (one host end to end), install-mm2.sh, render.sh,
+                  mm2-config-check.py, mm2-topic-escape.sh, mm2-health.sh, mm2-partition-lag.sh,
+                  lib/common.sh (shared by the install scripts)
 tests/            mm2-dashboard-tests.yml (promtool tests for the dashboard queries)
 docs/             TUNING.md, PROBLEMS-AND-FIXES.md, MONITORING.md, RUNBOOK.md
 ```
@@ -54,21 +55,50 @@ Files ending in `.tmpl` contain `${VARS}`. `scripts/render.sh` fills them from
 
 ## Quick start
 
+On each MM2 host (needs Kafka in `KAFKA_HOME`, java, python3 ≥ 3.7, systemd):
+
 ```bash
 git clone <this repo> && cd mm2-replication
-cp inventory/inventory.env.example inventory/inventory.env    # check the values
-scripts/render.sh                                              # -> build/
+cp inventory/inventory.env.example inventory/inventory.env    # fill in the real values
+#   incl. MM2_*_UNIT / MM2_*_CONF = the unit and config each host already runs
 
-# validate an allow list (optionally against the real source topic list)
+# role = which MM2 instance this host runs: msk-main | msk-logs | ec2
+sudo scripts/setup-all.sh --role msk-logs --dry-run    # validate + show every diff, change nothing
+sudo scripts/setup-all.sh --role msk-logs              # apply (asks before replacing a changed MM2 config)
+sudo scripts/setup-all.sh --role msk-logs --restart    # also (re)start MM2: read docs/RUNBOOK.md first
+```
+
+`setup-all.sh` runs, in order: preflight (inventory, tools, render every template) →
+`scripts/install-mm2.sh <role> --unit` → `exporters/jmx/install-mm2-jmx-exporter.sh` →
+`exporters/lag-exporter/install-mm2-lag-exporter.sh` (msk-logs host: pipeline msk, ec2 host:
+pipeline ec2, msk-main host: none). It stops at the first failed step and prints a summary.
+
+All install scripts:
+* read every host, port and topic setting from `inventory/inventory.env` (the inventory wins:
+  a hand-edited live file is shown as a diff, backed up and replaced; MM2 configs and units and
+  `/etc/mm2-lag-exporter.env` are only replaced or created after you confirm, or with `--yes`);
+* validate before installing (allow list, brokers reachable, Kafka CLI, java, jar checksum, ports);
+* are safe to re-run: unchanged files are left alone and running services are not restarted;
+* end with a health check (`curl localhost:9404/metrics`, `localhost:9405/metrics`);
+* never restart or start MM2 without `--restart`, and refuse to set up MM2 on a host where
+  another MM2 unit or JVM is already set up (no duplicate MM2s);
+* exit 0 = OK, 2 = done with warnings, anything else = failed.
+
+The JMX exporter jar is downloaded from Maven Central and checked against `JMX_EXPORTER_SHA1`.
+Hosts without internet: copy `jmx_prometheus_httpserver-<version>.jar` there and pass
+`--jar /path/to/it` (same checksum check; the javaagent jar does not work with this setup).
+
+The steps can also run one by one:
+
+```bash
+scripts/render.sh                                              # all templates -> build/
 python3 scripts/mm2-config-check.py build/mm2/msk-main/mm2.properties
 /opt/kafka/bin/kafka-topics.sh --bootstrap-server <src> --list > /tmp/src-topics.txt
 python3 scripts/mm2-config-check.py build/mm2/ec2/mm2.properties --source-topics /tmp/src-topics.txt
 
-# deploy an MM2 config on its host (shows diff, backs up, does NOT restart unless --restart)
-sudo scripts/install-mm2.sh msk-main
-# exporters
-sudo exporters/jmx/install-mm2-jmx-exporter.sh
-sudo exporters/lag-exporter/install-mm2-lag-exporter.sh msk     # or ec2
+sudo scripts/install-mm2.sh msk-main [--unit] [--restart] [--yes] [--dry-run]
+sudo exporters/jmx/install-mm2-jmx-exporter.sh [--unit mm2.service] [--jar FILE] [--dry-run]
+sudo exporters/lag-exporter/install-mm2-lag-exporter.sh --pipeline msk [--yes] [--dry-run]   # or ec2
 # dashboards (keeps uids; skips existing ones unless --overwrite)
 GRAFANA_TOKEN=... grafana/import-dashboards.sh
 # health check on any MM2 host
