@@ -6,7 +6,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 [ -f "$ROOT/inventory/inventory.env" ] && . "$ROOT/inventory/inventory.env"
 : "${GRAFANA_URL:?}"; : "${GRAFANA_TOKEN:?}"
 declare -A MAP=([mm2-replication]=mm2-replication [mm2-partitions]=mm2-partitions
-                [mm2-topic-report]=mm2-topic-report [mm2-lag-topics]=mm2-lag-topics [mm2-lag-partitions]=mm2-lag-partitions)
+                [mm2-topic-report]=mm2-topic-report)
 for uid in "${!MAP[@]}"; do
   if curl -sf -H "Authorization: Bearer $GRAFANA_TOKEN" "$GRAFANA_URL/api/dashboards/uid/$uid" \
        | jq '.dashboard | del(.id)' | sed "s/${GRAFANA_DS_UID:-PROMETHEUS_DS_UID}/PROMETHEUS_DS_UID/g" > "/tmp/$uid.json"; then

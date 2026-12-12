@@ -7,8 +7,8 @@
 #   the placeholder PROMETHEUS_DS_UID in the JSON is replaced with GRAFANA_DS_UID.
 # * GRAFANA_TOKEN: a service-account token with Editor rights. Pass it in the environment;
 #   never commit it.
-# * Dashboard uids are kept as they are (mm2-replication, mm2-partitions, mm2-topic-report, mm2-lag-topics,
-#   mm2-lag-partitions) because the dashboards link to each other by uid.
+# * Dashboard uids are kept as they are (mm2-replication, mm2-partitions, mm2-topic-report)
+#   because the dashboards link to each other by uid.
 # * Without --overwrite, a dashboard that already exists is skipped (Grafana returns 412),
 #   so the live dashboards are never replaced by accident.
 set -euo pipefail

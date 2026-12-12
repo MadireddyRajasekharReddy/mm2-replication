@@ -138,8 +138,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 3,
-        "x": 3,
+        "w": 2,
+        "x": 8,
         "y": 1
       },
       "id": 3,
@@ -210,8 +210,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 3,
-        "x": 6,
+        "w": 2,
+        "x": 10,
         "y": 1
       },
       "id": 4,
@@ -275,7 +275,7 @@
       "gridPos": {
         "h": 4,
         "w": 3,
-        "x": 9,
+        "x": 12,
         "y": 1
       },
       "id": 5,
@@ -339,7 +339,7 @@
       "gridPos": {
         "h": 4,
         "w": 3,
-        "x": 12,
+        "x": 15,
         "y": 1
       },
       "id": 6,
@@ -402,8 +402,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 3,
-        "x": 15,
+        "w": 2,
+        "x": 18,
         "y": 1
       },
       "id": 7,
@@ -470,8 +470,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 3,
-        "x": 18,
+        "w": 2,
+        "x": 20,
         "y": 1
       },
       "id": 8,
@@ -538,8 +538,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 3,
-        "x": 21,
+        "w": 2,
+        "x": 22,
         "y": 1
       },
       "id": 9,
@@ -652,7 +652,7 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 0,
         "y": 6
@@ -743,8 +743,8 @@
                 }
               },
               {
-                "id": "custom.width",
-                "value": 130
+                "id": "custom.minWidth",
+                "value": 110
               }
             ]
           },
@@ -755,8 +755,12 @@
             },
             "properties": [
               {
-                "id": "custom.width",
-                "value": 380
+                "id": "custom.minWidth",
+                "value": 260
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
               }
             ]
           },
@@ -775,7 +779,7 @@
         ]
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 12,
         "y": 6
@@ -886,10 +890,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 0,
-        "y": 14
+        "y": 18
       },
       "id": 13,
       "options": {
@@ -978,8 +982,8 @@
                 }
               },
               {
-                "id": "custom.width",
-                "value": 130
+                "id": "custom.minWidth",
+                "value": 110
               }
             ]
           },
@@ -990,8 +994,12 @@
             },
             "properties": [
               {
-                "id": "custom.width",
-                "value": 380
+                "id": "custom.minWidth",
+                "value": 260
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
               }
             ]
           },
@@ -1010,10 +1018,10 @@
         ]
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 12,
-        "y": 14
+        "y": 18
       },
       "id": 14,
       "options": {
@@ -1068,7 +1076,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 39
       },
       "id": 15,
       "panels": [],
@@ -1134,10 +1142,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 0,
-        "y": 23
+        "y": 40
       },
       "id": 16,
       "options": {
@@ -1232,10 +1240,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 12,
-        "y": 23
+        "y": 40
       },
       "id": 17,
       "options": {
@@ -1335,10 +1343,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 0,
-        "y": 31
+        "y": 52
       },
       "id": 18,
       "options": {
@@ -1438,10 +1446,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 12,
         "x": 12,
-        "y": 31
+        "y": 52
       },
       "id": 19,
       "options": {
@@ -1483,7 +1491,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 39
+        "y": 64
       },
       "id": 20,
       "panels": [],
@@ -1549,10 +1557,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 0,
-        "y": 40
+        "y": 65
       },
       "id": 21,
       "options": {
@@ -1665,10 +1673,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 8,
-        "y": 40
+        "y": 65
       },
       "id": 22,
       "options": {
@@ -1764,10 +1772,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 16,
-        "y": 40
+        "y": 65
       },
       "id": 23,
       "options": {
@@ -1809,7 +1817,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 48
+        "y": 77
       },
       "id": 24,
       "panels": [],
@@ -1876,10 +1884,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 0,
-        "y": 49
+        "y": 78
       },
       "id": 25,
       "options": {
@@ -2001,10 +2009,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 8,
-        "y": 49
+        "y": 78
       },
       "id": 26,
       "options": {
@@ -2118,10 +2126,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 16,
-        "y": 49
+        "y": 78
       },
       "id": 27,
       "options": {
@@ -2163,7 +2171,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 57
+        "y": 90
       },
       "id": 28,
       "panels": [],
@@ -2229,10 +2237,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 0,
-        "y": 58
+        "y": 91
       },
       "id": 29,
       "options": {
@@ -2340,10 +2348,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 8,
-        "y": 58
+        "y": 91
       },
       "id": 30,
       "options": {
@@ -2438,10 +2446,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 12,
         "w": 8,
         "x": 16,
-        "y": 58
+        "y": 91
       },
       "id": 31,
       "options": {
@@ -2494,6 +2502,491 @@
       ],
       "title": "Exporter health",
       "type": "timeseries"
+    },
+    {
+      "id": 32,
+      "type": "stat",
+      "title": "Worst ETA",
+      "description": "Longest time until a topic's backlog reaches 0, among topics that are catching up. ETA = backlog / net drain; net drain = -deriv(backlog over 15m) = copied/s - incoming/s. Topics whose backlog is not shrinking are counted in 'Topics not catching up' (Catch-up ETA row). 0 = nothing to catch up.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "max(((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0) / ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) or ((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 1000) unless on(topic) ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) * 0 - 1) or (((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) <= 1000) * 0)) > 0) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "__auto"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "NOT CATCHING UP",
+                  "color": "red",
+                  "index": 0
+                },
+                "0": {
+                  "text": "CAUGHT UP",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 900
+              },
+              {
+                "color": "red",
+                "value": 3600
+              }
+            ]
+          },
+          "noValue": "-"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true,
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 33,
+      "type": "row",
+      "title": "Catch-up ETA",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      }
+    },
+    {
+      "id": 34,
+      "type": "stat",
+      "title": "Topics not catching up",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "Topics with backlog > 1000 msgs that is flat or growing over the last 15m (incoming >= copied, or MM2 not copying). These have no ETA. Details: Catch-up ETA row.",
+      "gridPos": {
+        "h": 4,
+        "w": 2,
+        "x": 6,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "count(((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0) / ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) or ((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 1000) unless on(topic) ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) * 0 - 1) or (((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) <= 1000) * 0)) == -1) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "__auto"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true,
+        "showPercentChange": false
+      }
+    },
+    {
+      "id": 35,
+      "type": "table",
+      "title": "ETA per topic",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "Topics with a backlog. NET/S = copied/s - incoming/s = -deriv(backlog over 15m). INCOMING/S = COPIED/S - NET/S (estimated; '-' when no MM2 copy rate matches the topic). ETA = BACKLOG / NET/S. STATUS: NOT CATCHING UP = backlog > 1000 and not shrinking; MM2 NOT COPYING = same, and no MM2 copy rate found for the topic. Topic names use '_' (Kafka consumer naming).",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 31
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "((((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 1000) unless on(topic) ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) unless on(topic) (((label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(sum by (topic) (max by (pipeline, topic, partition) (mm2_source_record_rate{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\")) and on(topic) (sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))) > 0)) * 0 + 2) or ((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 1000) unless on(topic) ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) * 0 + 1) or ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) * 0)) and on(topic) ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0) / ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) or ((((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 1000) unless on(topic) ((-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) > 0)) * 0 - 1) or (((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) <= 1000) * 0)) and on(topic) ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "B",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "C",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "((label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(sum by (topic) (max by (pipeline, topic, partition) (mm2_source_record_rate{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\")) and on(topic) (sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))) and on(topic) ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "D",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "clamp_min(((label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(sum by (topic) (max by (pipeline, topic, partition) (mm2_source_record_rate{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\"), \"topic\", \"${1}_${2}\", \"topic\", \"(.*)[.](.*)\")) and on(topic) (sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))) - (-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])), 0) and on(topic) ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "E",
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "editorMode": "code",
+          "expr": "(-deriv((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"})))[15m:1m])) and on(topic) ((sum by (topic) (max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\", topic=~\"${topic_re:raw}\"}))) > 0)",
+          "instant": true,
+          "range": false,
+          "refId": "F",
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "topic": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Value #D": 4,
+              "Value #E": 5,
+              "Value #F": 6
+            },
+            "renameByName": {
+              "Value #A": "STATUS",
+              "Value #B": "ETA",
+              "Value #C": "BACKLOG",
+              "Value #D": "COPIED/S",
+              "Value #E": "INCOMING/S",
+              "Value #F": "NET/S"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "BACKLOG",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "noValue": "-"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "topic"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "STATUS"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "CATCHING UP",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "NOT CATCHING UP",
+                        "color": "red",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "MM2 NOT COPYING",
+                        "color": "purple",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ETA"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "NOT CATCHING UP",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "0": {
+                        "text": "CAUGHT UP",
+                        "color": "green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 900
+                    },
+                    {
+                      "color": "red",
+                      "value": 3600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BACKLOG"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "COPIED/S|INCOMING/S|NET/S"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true,
+        "footer": {
+          "show": false
+        }
+      }
     }
   ],
   "preload": false,
