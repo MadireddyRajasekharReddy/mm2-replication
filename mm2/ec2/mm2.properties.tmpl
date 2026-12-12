@@ -1,0 +1,113 @@
+# ==============================================================================
+# MirrorMaker 2 - pipeline "ec2"
+# Source: self-managed EC2 Kafka (account A)  --->  Target: self-managed EC2 Kafka (region B)
+# Host:   ${MM2_EC2_HOST}   unit: mm2.service   live path: /opt/kafka/config/mm2.properties
+#
+# Fixed allow list (topic names below are EXAMPLES): only the topics listed are copied.
+# NEW source topics are NOT picked up automatically - add them here
+# (scripts/mm2-config-check.py --source-topics shows which source topics are not covered).
+# Every tuning value is explained in docs/TUNING.md.
+# ==============================================================================
+
+clusters=source,target
+
+# SOURCE CLUSTER (EC2 Kafka, account A)
+source.bootstrap.servers=${EC2_SRC_BOOTSTRAP}
+
+# TARGET CLUSTER (new EC2 Kafka, destination)
+target.bootstrap.servers=${EC2_DST_BOOTSTRAP}
+
+# REPLICATION DIRECTION (one way only)
+source->target.enabled=true
+target->source.enabled=false
+target->source.emit.heartbeats.enabled=false
+
+# ==============================================================================
+# TOPIC REPLICATION: REQUIRED TOPICS ONLY
+# ==============================================================================
+# Each entry must match the WHOLE topic name. "\\." becomes a literal dot once
+# Java reads this file. Every topic not listed here is skipped, which covers
+# every topic that was marked "excluded" during review.
+source->target.topics= \
+    cdc\\.db1\\.public\\.orders, \
+    cdc\\.db1\\.public\\.order_items, \
+    cdc\\.db1\\.public\\.invoices, \
+    cdc\\.db2\\.public\\.users, \
+    cdc\\.db2\\.public\\.user_profiles, \
+    cdc\\.db3\\.public\\.django_migrations
+    # ... the real list has ~1,500 table topics, one per line
+
+
+# Safety net: never replicate Kafka/Connect/MM2 internal topics
+source->target.topics.exclude=.*[\\-\\.]internal, .*\\.replica, __.*
+
+source->target.refresh.topics.enabled=true
+source->target.refresh.topics.interval.seconds=300
+source->target.sync.topic.configs.enabled=true
+source->target.sync.topic.acls.enabled=false
+
+tasks.max=24
+
+# ==============================================================================
+# TOPIC NAMING: keep names identical
+# ==============================================================================
+replication.policy.class=org.apache.kafka.connect.mirror.IdentityReplicationPolicy
+
+# ==============================================================================
+# CONSUMER GROUPS
+# ==============================================================================
+# connect-* groups are the Kafka Connect SINK connectors' positions; they are
+# kept so sink connectors on the target can resume where they left off.
+source->target.groups=.*
+source->target.groups.exclude=console-consumer-.*, __.*, connect-.*
+source->target.refresh.groups.enabled=true
+source->target.refresh.groups.interval.seconds=300
+
+sync.group.offsets.enabled=true
+sync.group.offsets.interval.seconds=60
+emit.checkpoints.enabled=true
+emit.checkpoints.interval.seconds=60
+emit.heartbeats.enabled=true
+emit.heartbeats.interval.seconds=5
+
+# Keep MM2's offset-sync bookkeeping on the TARGET, not the source
+offset-syncs.topic.location=target
+
+# ==============================================================================
+# INTERNAL TOPICS (all on target)
+# ==============================================================================
+replication.factor=3
+checkpoints.topic.replication.factor=3
+heartbeats.topic.replication.factor=3
+offset-syncs.topic.replication.factor=3
+offset.storage.replication.factor=3
+status.storage.replication.factor=3
+config.storage.replication.factor=3
+offset-syncs.topic.retention.ms=259200000
+
+# ==============================================================================
+# CLIENTS - both clusters allow 10 MB messages (message.max.bytes=10485760)
+# ==============================================================================
+source.consumer.max.partition.fetch.bytes=10485760
+source.consumer.fetch.max.bytes=41943040
+source.consumer.receive.buffer.bytes=-1
+source.consumer.request.timeout.ms=120000
+source.admin.request.timeout.ms=120000
+source.admin.default.api.timeout.ms=180000
+admin.timeout.ms=180000
+
+target.producer.acks=all
+target.producer.enable.idempotence=true
+target.producer.retries=2147483647
+target.producer.retry.backoff.ms=500
+target.producer.batch.size=65536
+target.producer.linger.ms=20
+target.producer.max.request.size=10485760
+target.producer.request.timeout.ms=30000
+target.producer.delivery.timeout.ms=120000
+
+# ==============================================================================
+# ERROR LOGGING
+# ==============================================================================
+errors.log.enable=true
+errors.log.include.messages=true

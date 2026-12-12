@@ -1,0 +1,64 @@
+# Prometheus JMX exporter config for MirrorMaker 2 (live: /opt/jmx/mm2-standalone.yml)
+# Served on :9404 by mm2-exporter.service (jmx_prometheus_httpserver 1.0.1, a separate JVM
+# that connects to MM2's JMX port on localhost). Same file on all 3 MM2 hosts.
+# Rules identical to the live file captured on 192.0.2.11 (2026-12-12).
+# Metric/label notes: docs/MONITORING.md
+hostPort: 127.0.0.1:9999
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+includeObjectNames:
+  - "kafka.connect.mirror:*"
+  - "kafka.connect:type=connect-worker-metrics,*"
+  - "kafka.connect:type=connect-worker-metrics"
+  - "kafka.connect:type=source-task-metrics,*"
+  - "kafka.connect:type=task-error-metrics,*"
+  - "kafka.consumer:type=consumer-fetch-manager-metrics,*"
+  - "kafka.producer:type=producer-metrics,*"
+  - "java.lang:type=Memory"
+  - "java.lang:type=GarbageCollector,*"
+rules:
+  # Per topic/partition replication metrics (mm2_source_*). MM2 3.x can DROP these for
+  # some topics after a task reshuffle (KAFKA-19168): dashboards fall back to consumer lag.
+  - pattern: 'kafka.connect.mirror<type=MirrorSourceConnector, target=(.+), topic=(.+), partition=([0-9]+)><>([a-z-]+)'
+    name: mm2_source_$4
+    labels: {target: "$1", topic: "$2", partition: "$3"}
+    type: GAUGE
+  - pattern: 'kafka.connect.mirror<type=MirrorCheckpointConnector, source=(.+), target=(.+), group=(.+), topic=(.+), partition=([0-9]+)><>([a-z-]+)'
+    name: mm2_checkpoint_$6
+    labels: {source: "$1", target: "$2", group: "$3", topic: "$4", partition: "$5"}
+    type: GAUGE
+  # Per-partition records-lag. The Kafka client puts the topic here with '.' replaced by '_'.
+  - pattern: 'kafka.consumer<type=consumer-fetch-manager-metrics, client-id=(.+), topic=(.+), partition=([0-9]+)><>(records-lag|records-lag-max):'
+    name: mm2_consumer_$4
+    labels: {client_id: "$1", topic: "$2", partition: "$3"}
+    type: GAUGE
+  - pattern: 'kafka.consumer<type=consumer-fetch-manager-metrics, client-id=(.+)><>(bytes-consumed-rate|records-consumed-rate|fetch-latency-avg)'
+    name: mm2_consumer_$2
+    labels: {client_id: "$1"}
+    type: GAUGE
+  - pattern: 'kafka.connect<type=connect-worker-metrics, connector=(.+)><>(connector-[a-z-]+)'
+    name: mm2_worker_$2
+    labels: {connector: "$1"}
+    type: GAUGE
+  - pattern: 'kafka.connect<type=connect-worker-metrics><>([a-z-]+)'
+    name: mm2_worker_$1
+    type: GAUGE
+  - pattern: 'kafka.connect<type=source-task-metrics, connector=(.+), task=([0-9]+)><>(source-record-poll-rate|source-record-write-rate|source-record-active-count):'
+    name: mm2_task_$3
+    labels: {connector: "$1", task: "$2"}
+    type: GAUGE
+  - pattern: 'kafka.connect<type=task-error-metrics, connector=(.+), task=([0-9]+)><>(total-record-errors|total-record-failures|total-retries|total-errors-logged)'
+    name: mm2_task_$3
+    labels: {connector: "$1", task: "$2"}
+    type: GAUGE
+  - pattern: 'kafka.producer<type=producer-metrics, client-id=(.+)><>(record-send-rate|record-error-rate|record-retry-rate|request-latency-avg|outgoing-byte-rate)'
+    name: mm2_producer_$2
+    labels: {client_id: "$1"}
+    type: GAUGE
+  - pattern: 'java.lang<type=Memory><HeapMemoryUsage>(used|max)'
+    name: mm2_jvm_heap_$1_bytes
+    type: GAUGE
+  - pattern: 'java.lang<type=GarbageCollector, name=(.+)><>(CollectionCount|CollectionTime)'
+    name: mm2_jvm_gc_$2
+    labels: {gc: "$1"}
+    type: GAUGE

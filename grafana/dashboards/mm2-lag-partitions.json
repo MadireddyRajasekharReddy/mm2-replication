@@ -1,0 +1,845 @@
+{
+  "title": "MM2 partitions of a topic (source -> target)",
+  "uid": "mm2-lag-partitions",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "1m",
+  "tags": [
+    "mm2",
+    "kafka"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "ds",
+        "type": "datasource",
+        "query": "prometheus",
+        "label": "Datasource"
+      },
+      {
+        "name": "topic",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "label": "Topic",
+        "query": {
+          "query": "label_values({__name__=~\"mm2_source_record_count|mm2lag_end_offset\"}, topic)",
+          "refId": "topic"
+        },
+        "definition": "label_values({__name__=~\"mm2_source_record_count|mm2lag_end_offset\"}, topic)",
+        "refresh": 2,
+        "sort": 1,
+        "current": {
+          "text": "app.logs.topic-b",
+          "value": "app.logs.topic-b"
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Back to topic report",
+      "type": "link",
+      "url": "/d/mm2-lag-topics/mm2-lag-topics",
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "panels": [
+    {
+      "type": "table",
+      "title": "Partitions of $topic",
+      "description": "MM2 JMX columns (LATENCY, RECORD_AGE, MM2_MSG/S, RECORDS_LAG) for every partition. SRC_/DST_/TS_ columns need mm2-lag-exporter to collect this topic (MM2LAG_TOPICS / MM2LAG_TS_TOPICS).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 30,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max by (partition) (label_replace(avg by (partition) (mm2_source_replication_latency_ms_avg{topic=\"$topic\"}) / 1000, \"m\", \"jmx\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=\"$topic\"}), \"m\", \"lag\", \"\", \"\")) > 600) * 0 + 2 or (max by (partition) (label_replace(avg by (partition) (mm2_source_replication_latency_ms_avg{topic=\"$topic\"}) / 1000, \"m\", \"jmx\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=\"$topic\"}), \"m\", \"lag\", \"\", \"\")) > 60) * 0 + 1 or (max by (partition) (label_replace(avg by (partition) (mm2_source_replication_latency_ms_avg{topic=\"$topic\"}) / 1000, \"m\", \"jmx\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=\"$topic\"}), \"m\", \"lag\", \"\", \"\")) >= 0) * 0 or (group by (partition) ({__name__=~\"mm2_source_record_count|mm2lag_end_offset\", topic=\"$topic\"}) * 3)",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "avg by (partition) (mm2_source_replication_latency_ms_avg{topic=\"$topic\"}) / 1000",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "max by (partition) (mm2_source_replication_latency_ms_max{topic=\"$topic\"}) / 1000",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "D",
+          "expr": "avg by (partition) (mm2_source_record_age_ms_avg{topic=\"$topic\"}) / 1000",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "E",
+          "expr": "max by (partition) (mm2_source_record_rate{topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "F",
+          "expr": "max by (partition) (mm2_source_byte_rate{topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "G",
+          "expr": "max by (partition) (max by (tkey, partition) (label_replace(mm2_consumer_records_lag, \"tkey\", \"$1\", \"topic\", \"(.*)\")) * on (tkey) group_left () group by (topic, tkey) (label_replace(group by (topic) (label_replace(vector(1), \"topic\", \"$topic\", \"\", \"\")), \"tkey\", \"$1\", \"topic\", \"(.*)\") or label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(group by (topic) (label_replace(vector(1), \"topic\", \"$topic\", \"\", \"\")), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`), \"tkey\", \"${1}_${2}\", \"tkey\", `(.*)\\.(.*)`)))",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "H",
+          "expr": "max by (partition) (mm2lag_end_offset{side=\"src\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "I",
+          "expr": "max by (partition) (mm2lag_offset_increase{side=\"src\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "J",
+          "expr": "max by (partition) (mm2lag_messages_per_second{side=\"src\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "K",
+          "expr": "max by (partition) (mm2lag_last_message_timestamp_seconds{side=\"src\", topic=\"$topic\"}) * 1000",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "L",
+          "expr": "max by (partition) (mm2lag_end_offset{side=\"dst\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "M",
+          "expr": "max by (partition) (mm2lag_offset_increase{side=\"dst\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "N",
+          "expr": "max by (partition) (mm2lag_messages_per_second{side=\"dst\", topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "O",
+          "expr": "max by (partition) (mm2lag_last_message_timestamp_seconds{side=\"dst\", topic=\"$topic\"}) * 1000",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "P",
+          "expr": "max by (partition) (mm2lag_lag_seconds{topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        },
+        {
+          "refId": "Q",
+          "expr": "max by (partition) (mm2lag_status{topic=\"$topic\"})",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "partition",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "^(partition|Value #[A-Z])$"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "Value #A": "STATUS",
+              "Value #B": "LATENCY_AVG",
+              "Value #C": "LATENCY_MAX",
+              "Value #D": "RECORD_AGE_AVG",
+              "Value #E": "MM2_MSG/S",
+              "Value #F": "MM2_BYTES/S",
+              "Value #G": "RECORDS_LAG",
+              "Value #H": "SRC_END",
+              "Value #I": "SRC_+INC",
+              "Value #J": "SRC_MSG/S",
+              "Value #K": "SRC_LAST",
+              "Value #L": "DST_END",
+              "Value #M": "DST_+INC",
+              "Value #N": "DST_MSG/S",
+              "Value #O": "DST_LAST",
+              "Value #P": "TS_LAG",
+              "Value #Q": "TS_STATUS"
+            },
+            "indexByName": {
+              "partition": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Value #D": 4,
+              "Value #E": 5,
+              "Value #F": 6,
+              "Value #G": 7,
+              "Value #H": 8,
+              "Value #I": 9,
+              "Value #J": 10,
+              "Value #K": 11,
+              "Value #L": 12,
+              "Value #M": 13,
+              "Value #N": 14,
+              "Value #O": 15,
+              "Value #P": 16,
+              "Value #Q": 17
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "targetField": "partition",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "partition",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          },
+          "noValue": "-"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "partition"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "STATUS"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "OK",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "WARN >60s",
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "CRITICAL >10m",
+                        "color": "red",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "NO MM2 DATA",
+                        "color": "purple",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TS_STATUS"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "OK",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "IDLE",
+                        "color": "blue",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "CATCHING UP",
+                        "color": "yellow",
+                        "index": 2
+                      },
+                      "3": {
+                        "text": "LAGGING",
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "4": {
+                        "text": "FALLING BEHIND",
+                        "color": "red",
+                        "index": 4
+                      },
+                      "5": {
+                        "text": "STALLED",
+                        "color": "red",
+                        "index": 5
+                      },
+                      "6": {
+                        "text": "NO DST MSG",
+                        "color": "orange",
+                        "index": 6
+                      },
+                      "7": {
+                        "text": "NO SRC MSG",
+                        "color": "text",
+                        "index": 7
+                      },
+                      "8": {
+                        "text": "DST MISSING",
+                        "color": "red",
+                        "index": 8
+                      },
+                      "9": {
+                        "text": "SRC MISSING",
+                        "color": "orange",
+                        "index": 9
+                      },
+                      "10": {
+                        "text": "FETCH ERROR",
+                        "color": "purple",
+                        "index": 10
+                      },
+                      "11": {
+                        "text": "NO TS",
+                        "color": "text",
+                        "index": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LATENCY_AVG"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LATENCY_MAX"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RECORD_AGE_AVG"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TS_LAG"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MM2_MSG/S"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MM2_BYTES/S"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "unit",
+                "value": "Bps"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RECORDS_LAG"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SRC_MSG/S"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DST_MSG/S"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SRC_END"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DST_END"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SRC_+INC"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DST_+INC"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SRC_LAST"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DST_LAST"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# /etc/systemd/system/mm2-exporter.service (written by install-mm2-jmx-exporter.sh)
+# After= is mm2-logs.service on the logs host.
+[Unit]
+Description=Prometheus JMX exporter for MirrorMaker 2 (port 9404)
+After=mm2.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/java -Xms128m -Xmx256m -jar /opt/jmx/jmx_prometheus_httpserver-1.0.1.jar 9404 /opt/jmx/mm2-standalone.yml
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

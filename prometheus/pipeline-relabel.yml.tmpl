@@ -1,0 +1,13 @@
+# Alternative to the static "pipeline" labels in scrape-configs.yml: if your JMX jobs are
+# managed elsewhere, paste this under EVERY job that scrapes a :9404 target.
+# Note (2026-12-09): the live :9404 series had NO pipeline label, so the dashboards treat
+# pipeline as optional (pipeline=~"$pipeline|"). Adding it is harmless and makes filters work.
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: '${MM2_MAIN_HOST}:${JMX_EXPORTER_PORT}|${MM2_LOGS_HOST}:${JMX_EXPORTER_PORT}'
+        target_label: pipeline
+        replacement: msk
+      - source_labels: [__address__]
+        regex: '${MM2_EC2_HOST}:${JMX_EXPORTER_PORT}'
+        target_label: pipeline
+        replacement: ec2

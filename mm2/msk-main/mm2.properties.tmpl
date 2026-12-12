@@ -1,0 +1,156 @@
+# ==============================================================================
+# MirrorMaker 2 - pipeline "msk" (main instance)
+# Source: AWS MSK in region A  --->  Target: AWS MSK in region B (~200 ms RTT)
+# Host:   ${MM2_MAIN_HOST}   unit: mm2.service   live path: /opt/kafka/config/mm2.properties
+# Only an approved list of topics is replicated (the topic names below are EXAMPLES).
+# The high-volume log topics are NOT here: they run on the dedicated "logs"
+# instance (mm2/msk-logs/) so their backlog cannot slow these topics down.
+#
+# Every tuning value below is explained in docs/TUNING.md.
+# Lines marked "RECOMMENDED (not applied)" are suggestions that are NOT live yet.
+# ==============================================================================
+
+clusters=source,target
+
+# SOURCE CLUSTER
+source.bootstrap.servers=${SOURCE_BOOTSTRAP}
+
+# TARGET CLUSTER
+target.bootstrap.servers=${TARGET_BOOTSTRAP}
+
+# REPLICATION DIRECTION
+source->target.enabled=true
+target->source.enabled=false
+# Do not write heartbeats into the source cluster for the disabled reverse flow
+target->source.emit.heartbeats.enabled=false
+
+# ==============================================================================
+# TOPIC REPLICATION: APPROVED TOPICS ONLY
+# ==============================================================================
+# Each entry is a regex that must match the WHOLE topic name.
+# "\\." in this file becomes "\." (a literal dot) once Java reads the properties file,
+# so each entry matches exactly one topic name. Every other topic is excluded.
+# To add a topic: append ", \" to the previous line and add the new name with "\\." for every dot
+# (scripts/mm2-topic-escape.sh prints the escaped line; scripts/mm2-config-check.py validates).
+source->target.topics= \
+    _schemas, \
+    app\\.events\\.orders, \
+    app\\.events\\.payments, \
+    app\\.events\\.user-actions, \
+    app\\.streams\\.notifications, \
+    app\\.streams\\.audit-log, \
+    app\\.dumps\\.search-log, \
+    app\\.events\\.topic-x, \
+    app\\.events\\.topic-y
+    # ... add your approved topics here, one per line
+
+# Safety net: never replicate internal / MM2 topics even if a pattern is widened later
+source->target.topics.exclude=.*[\\-\\.]internal, .*\\.replica, __.*
+
+# Discover newly created topics (only names in the list above can match)
+source->target.refresh.topics.enabled=true
+source->target.refresh.topics.interval.seconds=300
+
+# Synchronize supported topic configurations
+source->target.sync.topic.configs.enabled=true
+# RECOMMENDED (not applied): MSK rejects remote.storage.enable on the target, which logs a
+# harmless config-sync error every refresh. Excluding it silences the noise. The value must
+# repeat the defaults, because setting this property replaces the default list:
+# source->target.config.properties.exclude=follower\\.replication\\.throttled\\.replicas, leader\\.replication\\.throttled\\.replicas, message\\.timestamp\\.difference\\.max\\.ms, message\\.timestamp\\.type, unclean\\.leader\\.election\\.enable, min\\.insync\\.replicas, remote\\.storage\\.enable
+
+# ACL migration
+source->target.sync.topic.acls.enabled=false
+
+# Parallel copy tasks. History: 6 -> 24 -> 40 -> 32 (2026-12-12).
+# 6 tasks copied only ~2/3 of the produced msg/s over the ~200 ms link. 40 overloaded the
+# 4 vCPU host. 32 is the current value. Tasks above the number of partitions do nothing.
+# See docs/TUNING.md#tasksmax.
+tasks.max=32
+
+# ==============================================================================
+# TOPIC NAMING
+# Preserve original topic names.
+replication.policy.class=org.apache.kafka.connect.mirror.IdentityReplicationPolicy
+
+# ==============================================================================
+# CONSUMER GROUP REPLICATION
+# Offsets are only translated for groups consuming the approved topics above.
+source->target.groups=.*
+source->target.groups.exclude=console-consumer-.*, connect-.*, __.*
+
+# Discover new consumer groups.
+source->target.refresh.groups.enabled=true
+source->target.refresh.groups.interval.seconds=300
+
+# OFFSET SYNCHRONIZATION
+sync.group.offsets.enabled=true
+sync.group.offsets.interval.seconds=60
+
+# Keep MM2's offset-sync bookkeeping topic on the TARGET, not the source
+offset-syncs.topic.location=target
+
+# Emit checkpoint records used for offset translation.
+emit.checkpoints.enabled=true
+emit.checkpoints.interval.seconds=60
+
+# Emit heartbeat messages (source->target flow only).
+emit.heartbeats.enabled=true
+emit.heartbeats.interval.seconds=5
+
+# ==============================================================================
+# INTERNAL TOPICS
+# ==============================================================================
+replication.factor=3
+checkpoints.topic.replication.factor=3
+heartbeats.topic.replication.factor=3
+offset-syncs.topic.replication.factor=3
+offset.storage.replication.factor=3
+status.storage.replication.factor=3
+config.storage.replication.factor=3
+
+# Retain offset-sync history for 3 days.
+# RECOMMENDED (not applied): 6 h (21600000). After every restart the checkpoint tasks re-read
+# the whole offset-syncs topic; 3 days of history caused CPU spikes and a fake ~2M backlog on
+# the dashboard. Note: this property only applies when MM2 CREATES the topic; for the existing
+# topic change it with kafka-configs.sh (see docs/PROBLEMS-AND-FIXES.md #9).
+offset-syncs.topic.retention.ms=259200000
+
+# ==============================================================================
+# PRODUCER (writes to target)
+# ==============================================================================
+# MM2 docs use cluster-prefixed client settings (target.producer.*).
+target.producer.acks=all
+target.producer.enable.idempotence=true
+target.producer.retries=2147483647
+target.producer.retry.backoff.ms=500
+# Larger, compressed batches to target MSK (was 64 KB / 20 ms, no compression).
+# buffer.memory is per task (each task has its own producer): 32 x 64 MB max = 2 GB of 8 GB heap.
+target.producer.batch.size=524288
+target.producer.linger.ms=50
+target.producer.compression.type=lz4
+target.producer.buffer.memory=67108864
+target.producer.max.request.size=10485760
+target.producer.request.timeout.ms=30000
+target.producer.delivery.timeout.ms=120000
+
+# ==============================================================================
+# ERROR LOGGING
+# ==============================================================================
+errors.log.enable=true
+errors.log.include.messages=true
+
+# ==============================================================================
+# CROSS-REGION + THROUGHPUT TUNING (MM2 runs in the target region, ~200 ms RTT to source)
+# ==============================================================================
+# Let Linux grow the TCP receive window (fixes 30 s fetch timeouts)
+source.consumer.receive.buffer.bytes=-1
+# More data per round trip (was 10 MB / 1 MB)
+source.consumer.fetch.max.bytes=52428800
+source.consumer.max.partition.fetch.bytes=20971520
+# Hand more records to each task per loop (default 500)
+source.consumer.max.poll.records=5000
+# Allow slow cross-region requests
+source.consumer.request.timeout.ms=120000
+source.admin.request.timeout.ms=120000
+source.admin.default.api.timeout.ms=180000
+admin.timeout.ms=180000

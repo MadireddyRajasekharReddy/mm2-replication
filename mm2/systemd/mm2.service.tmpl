@@ -1,0 +1,24 @@
+# Generic unit for MM2 dedicated mode. Compare with your host (`systemctl cat mm2.service`) before replacing one.
+# Used for: main msk instance (${MM2_MAIN_HOST}) and ec2 (${MM2_EC2_HOST}).
+# For the logs host the same unit is installed as mm2-logs.service with the
+# mm2-logs.properties path (scripts/install-mm2.sh does this).
+[Unit]
+Description=Kafka MirrorMaker 2 (@DESCRIPTION@)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+# JMX on localhost only; the Prometheus JMX exporter (mm2-exporter.service) reads it.
+Environment=JMX_PORT=9999
+Environment="KAFKA_JMX_OPTS=-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.host=127.0.0.1 -Djava.rmi.server.hostname=127.0.0.1"
+ExecStart=${KAFKA_HOME}/bin/connect-mirror-maker.sh ${KAFKA_HOME}/config/@CONFIG@
+Restart=on-failure
+RestartSec=15
+LimitNOFILE=100000
+# Give MM2 time to commit offsets and stop tasks cleanly
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

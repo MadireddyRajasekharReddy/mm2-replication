@@ -1,0 +1,14 @@
+# Grafana file provisioning (optional alternative to scripts/grafana-import.sh).
+# Copy to /etc/grafana/provisioning/dashboards/ and the JSON files to the path below.
+# allowUiUpdates: true keeps the dashboards editable in the UI; edits are NOT written back
+# to disk, so export and commit them here after changing them in Grafana.
+apiVersion: 1
+providers:
+  - name: mm2
+    folder: MM2
+    type: file
+    disableDeletion: true
+    allowUiUpdates: true
+    updateIntervalSeconds: 60
+    options:
+      path: /var/lib/grafana/dashboards/mm2

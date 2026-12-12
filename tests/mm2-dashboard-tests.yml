@@ -1,0 +1,664 @@
+rule_files: []
+evaluation_interval: 15s
+tests:
+- interval: 15s
+  input_series:
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="app.logs.topic-a"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 3.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 3.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 923167.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 923167.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-17|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-17|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-18|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-18|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",topic="app_logs_topic-a"}
+    values: 0.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 550.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="1",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 600.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="2",server="mm2-logs",target="target",topic="app.logs.topic-a"}
+    values: 1000.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="app.logs.topic-a"}
+    values: 11.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="1",pipeline="msk",topic="app.logs.topic-a"}
+    values: 11.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="src",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 66.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",side="dst",topic="app.logs.topic-a"}
+    values: 1.1x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="2",pipeline="msk",topic="app.logs.topic-a"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.idle"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.idle"}
+    values: 1.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",topic="x_idle"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",topic="x_idle"}
+    values: 0.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.idle"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.idle"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.idle"}
+    values: 0.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.idle"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.missing"}
+    values: 2.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.missing"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.missing"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.missing"}
+    values: 60.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.missing"}
+    values: 1.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.missing"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.notallowed"}
+    values: 3.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.notallowed"}
+    values: 1.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.tgtonly"}
+    values: 4.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.tgtonly"}
+    values: 1.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.both_na"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.both_na"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.both_na"}
+    values: 1.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.noreport"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.noreport"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.noreport"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport"}
+    values: 2.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport"}
+    values: 2.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.noreport"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.noreport_idle"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.noreport_idle"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.noreport_idle"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport_idle"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport_idle"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.noreport_idle"}
+    values: 0.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport_idle"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport_idle"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.noreport_idle"}
+    values: 0.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.noreport_idle"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",topic="dc.nolist"}
+    values: 5.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",side="src",topic="dc.nolist"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",side="dst",topic="dc.nolist"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.nolist"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.nolist"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.nolist"}
+    values: 0.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.nolist"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.nolist"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.nolist"}
+    values: 0.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",topic="dc.nolist"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",topic="dc.srconly"}
+    values: 6.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",side="src",topic="dc.srconly"}
+    values: 1.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.stalled"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.stalled"}
+    values: 1.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",topic="x_stalled"}
+    values: 500.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",topic="x_stalled"}
+    values: 500.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.stalled"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.stalled"}
+    values: 180.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.stalled"}
+    values: 3.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.stalled"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.stalled"}
+    values: 0.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.stalled"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.lagging"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.lagging"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.lagging"}
+    values: 1.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 120000.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1000.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.lagging"}
+    values: 1000.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",topic="x_lagging"}
+    values: 50.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",topic="x_lagging"}
+    values: 50.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.lagging"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.lagging"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.lagging"}
+    values: 2.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.lagging"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.lagging"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.lagging"}
+    values: 2.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.lagging"}
+    values: 11.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",topic="x.ok"}
+    values: 0.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src",topic="x.ok"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst",topic="x.ok"}
+    values: 1.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1000.0x160
+  - series: mm2_source_record_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1000.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_replication_latency_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_record_age_ms_avg{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_record_age_ms_max{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 500.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1.0x160
+  - series: mm2_source_record_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1000.0x160
+  - series: mm2_source_byte_rate{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",target="target",topic="x.ok"}
+    values: 1000.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",topic="x_ok"}
+    values: 3.0x160
+  - series: mm2_consumer_records_lag{client_id="\"logs->target|MirrorSourceConnector-16|replication-consumer\"",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",topic="x_ok"}
+    values: 3.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.ok"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.ok"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="src",topic="x.ok"}
+    values: 2.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.ok"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.ok"}
+    values: 120.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",side="dst",topic="x.ok"}
+    values: 2.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="msk",topic="x.ok"}
+    values: 11.0x160
+  - series: mm2_source_record_count{instance="192.0.2.13:9404",job="mm2-jmx-ec2",partition="0",server="mm2-ec2",target="target",topic="dc.ok"}
+    values: 5.0x160
+  - series: mm2_source_replication_latency_ms_avg{instance="192.0.2.13:9404",job="mm2-jmx-ec2",partition="0",server="mm2-ec2",target="target",topic="dc.ok"}
+    values: 300.0x160
+  - series: mm2lag_topic_state{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",topic="dc.ok"}
+    values: 5.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",side="src",topic="dc.ok"}
+    values: 1.0x160
+  - series: mm2lag_topic_partitions{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="ec2",side="dst",topic="dc.ok"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.ok"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.ok"}
+    values: 60.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="src",topic="dc.ok"}
+    values: 1.0x160
+  - series: mm2lag_end_offset{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.ok"}
+    values: 5000.0x160
+  - series: mm2lag_offset_increase{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.ok"}
+    values: 60.0x160
+  - series: mm2lag_messages_per_second{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",side="dst",topic="dc.ok"}
+    values: 1.0x160
+  - series: mm2lag_status{instance="192.0.2.12:9405",job="mm2-lag-exporter",partition="0",pipeline="ec2",topic="dc.ok"}
+    values: 11.0x160
+  - series: mm2_worker_connector_running_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 10.0x160
+  - series: mm2_worker_connector_running_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 10.0x160
+  - series: mm2_worker_connector_failed_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_worker_connector_failed_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_worker_connector_unassigned_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_worker_connector_unassigned_task_count{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_worker_task_count{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 12.0x160
+  - series: mm2_worker_task_count{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 12.0x160
+  - series: mm2_producer_record_send_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 5.0x160
+  - series: mm2_producer_record_send_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 5.0x160
+  - series: mm2_producer_record_error_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_producer_record_error_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_producer_record_retry_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_producer_record_retry_rate{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.0x160
+  - series: mm2_producer_request_latency_avg{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 20.0x160
+  - series: mm2_producer_request_latency_avg{client_id="p1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 20.0x160
+  - series: mm2_consumer_bytes_consumed_rate{client_id="c1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 1000000.0x160
+  - series: mm2_consumer_bytes_consumed_rate{client_id="c1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 1000000.0x160
+  - series: mm2_consumer_fetch_latency_avg{client_id="c1",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_consumer_fetch_latency_avg{client_id="c1",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_checkpoint_checkpoint_latency_ms_max{group="g",instance="192.0.2.12:9404",job="mm2-jmx-logs",partition="0",server="mm2-logs",source="s",target="t",topic="x"}
+    values: 100.0x160
+  - series: mm2_checkpoint_checkpoint_latency_ms_max{group="g",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",partition="0",server="mm2-logs",source="s",target="t",topic="x"}
+    values: 100.0x160
+  - series: mm2_jvm_heap_used_bytes{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 1000000000.0x160
+  - series: mm2_jvm_heap_used_bytes{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 1000000000.0x160
+  - series: mm2_jvm_heap_max_bytes{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 4000000000.0x160
+  - series: mm2_jvm_heap_max_bytes{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 4000000000.0x160
+  - series: mm2_task_total_record_failures{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_record_failures{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_record_errors{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_record_errors{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_retries{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_retries{connector="MirrorSourceConnector",instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs",task="0"}
+    values: 0.0x160
+  - series: up{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 1.0x160
+  - series: jmx_scrape_error{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.0x160
+  - series: jmx_scrape_duration_seconds{instance="192.0.2.12:9404",job="mm2-jmx-logs",server="mm2-logs"}
+    values: 0.2x160
+  - series: up{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 1.0x160
+  - series: jmx_scrape_error{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.0x160
+  - series: jmx_scrape_duration_seconds{instance="192.0.2.12:9404",job="mm2-jmx-logs-duplicate",server="mm2-logs"}
+    values: 0.2x160
+  - series: mm2_worker_connector_running_task_count{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 10.0x160
+  - series: mm2_worker_connector_failed_task_count{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.0x160
+  - series: mm2_worker_connector_unassigned_task_count{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.0x160
+  - series: mm2_worker_task_count{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 12.0x160
+  - series: mm2_producer_record_send_rate{client_id="p1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 5.0x160
+  - series: mm2_producer_record_error_rate{client_id="p1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.0x160
+  - series: mm2_producer_record_retry_rate{client_id="p1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.0x160
+  - series: mm2_producer_request_latency_avg{client_id="p1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 20.0x160
+  - series: mm2_consumer_bytes_consumed_rate{client_id="c1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 1000000.0x160
+  - series: mm2_consumer_fetch_latency_avg{client_id="c1",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+  - series: mm2_checkpoint_checkpoint_latency_ms_max{group="g",instance="192.0.2.13:9404",job="mm2-jmx-ec2",partition="0",server="mm2-ec2",source="s",target="t",topic="x"}
+    values: 100.0x160
+  - series: mm2_jvm_heap_used_bytes{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 1000000000.0x160
+  - series: mm2_jvm_heap_max_bytes{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 4000000000.0x160
+  - series: mm2_task_total_record_failures{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_record_errors{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2",task="0"}
+    values: 0.0x160
+  - series: mm2_task_total_retries{connector="MirrorSourceConnector",instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2",task="0"}
+    values: 0.0x160
+  - series: up{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 1.0x160
+  - series: jmx_scrape_error{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.0x160
+  - series: jmx_scrape_duration_seconds{instance="192.0.2.13:9404",job="mm2-jmx-ec2",server="mm2-ec2"}
+    values: 0.2x160
+  - series: mm2lag_up{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="src"}
+    values: 1.0x160
+  - series: mm2lag_up{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk",side="dst"}
+    values: 1.0x160
+  - series: mm2lag_collect_timestamp_seconds{instance="192.0.2.12:9405",job="mm2-lag-exporter",pipeline="msk"}
+    values: 0+15x160
+  - series: up{instance="192.0.2.12:9405",job="mm2-lag-exporter"}
+    values: 1.0x160
+  - series: mm2lag_up{instance="192.0.2.13:9405",job="mm2-lag-exporter",pipeline="ec2",side="src"}
+    values: 1.0x160
+  - series: mm2lag_up{instance="192.0.2.13:9405",job="mm2-lag-exporter",pipeline="ec2",side="dst"}
+    values: 1.0x160
+  - series: mm2lag_collect_timestamp_seconds{instance="192.0.2.13:9405",job="mm2-lag-exporter",pipeline="ec2"}
+    values: 0+15x160
+  - series: up{instance="192.0.2.13:9405",job="mm2-lag-exporter"}
+    values: 1.0x160
+  - series: up{instance="192.0.2.12:9100",job="node",server="mm2-logs"}
+    values: 1.0x160
+  promql_expr_test:
+  - expr: "(((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 2) * 0 + 10)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 3) * 0 + 3)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 6) * 0 + 2.5)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 4) * 0 + 5)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 1) * 0 + 4)\n or (((((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 0 or (min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\".*|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) and on (topic) (sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", pipeline=~\".*|\"}[5m]))) > 0)) * 0 + 9)\n or ((((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 0) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\".*|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 2.7)\n or ((((min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"} == 0 or mm2lag_topic_state{pipeline=~\".*|\"} == 2 or mm2lag_topic_state{pipeline=~\".*|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\".*|\"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\".*|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 2)\n or (((sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", pipeline=~\".*|\"}[5m]))) > 0) and on (topic) (sum by (topic) (max by (topic, partition) (max_over_time(mm2lag_messages_per_second{side=\"dst\", pipeline=~\".*|\"}[5m]))) == 0)) * 0 + 8)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\")) > 600) * 0 + 7)\n or ((max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)) > 100000) * 0 + 7)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\")) > 60) * 0 + 6)\n or ((max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)) > 10000) * 0 + 6)\n or (((sum by (topic) (max by (topic, partition) (mm2lag_messages_per_second{side=\"src\", pipeline=~\".*|\"})) == 0) and on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\".*|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 1)\n or ((max by (topic) (mm2_source_record_count{pipeline=~\".*|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\".*|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\".*|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1))) * 0)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\"))) * 0)\n or (max by (topic) (mm2lag_topic_state{pipeline=~\".*|\"}) * 0 - 1)"
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{topic="app.logs.topic-a"}'
+      value: 7
+    - labels: '{topic="x.idle"}'
+      value: 1
+    - labels: '{topic="x.missing"}'
+      value: 10
+    - labels: '{topic="x.notallowed"}'
+      value: 3
+    - labels: '{topic="x.tgtonly"}'
+      value: 5
+    - labels: '{topic="x.both_na"}'
+      value: 4
+    - labels: '{topic="x.noreport"}'
+      value: 9
+    - labels: '{topic="x.noreport_idle"}'
+      value: 2.7
+    - labels: '{topic="dc.nolist"}'
+      value: 2
+    - labels: '{topic="dc.srconly"}'
+      value: 2.5
+    - labels: '{topic="x.stalled"}'
+      value: 8
+    - labels: '{topic="x.lagging"}'
+      value: 6
+    - labels: '{topic="x.ok"}'
+      value: 0
+    - labels: '{topic="dc.ok"}'
+      value: 0
+  - expr: "((max by (partition) (mm2lag_end_offset{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) unless on (partition) max by (partition) (mm2lag_end_offset{side=\"dst\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) * 0 + 10)\n or ((max by (partition) (mm2lag_end_offset{side=\"dst\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) unless on (partition) max by (partition) (mm2lag_end_offset{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) * 0 + 5)\n or ((((max by (partition) (mm2lag_end_offset{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) and on (partition) max by (partition) (mm2lag_end_offset{side=\"dst\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) unless on (partition) (max by (partition) (mm2_source_record_count{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) or max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) and on (partition) (sum by (partition) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}[5m]))) > 0)) * 0 + 9)\n or (((max by (partition) (mm2lag_end_offset{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) and on (partition) max by (partition) (mm2lag_end_offset{side=\"dst\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) unless on (partition) (max by (partition) (mm2_source_record_count{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) or max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) * 0 + 2.7)\n or (((sum by (partition) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}[5m]))) > 0) and on (partition) (sum by (partition) (max by (topic, partition) (max_over_time(mm2lag_messages_per_second{side=\"dst\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}[5m]))) == 0)) * 0 + 8)\n or ((max by (partition) (label_replace(avg by (partition) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\")) > 600) * 0 + 7)\n or ((max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) > 100000) * 0 + 7)\n or ((max by (partition) (label_replace(avg by (partition) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\")) > 60) * 0 + 6)\n or ((max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) > 10000) * 0 + 6)\n or (((sum by (partition) (max by (topic, partition) (mm2lag_messages_per_second{side=\"src\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) == 0) and on (partition) (max by (partition) (mm2_source_record_count{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) or max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) * 0 + 1)\n or ((max by (partition) (mm2_source_record_count{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}) or max by (partition) (mm2_consumer_records_lag{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"})) * 0)\n or ((max by (partition) (label_replace(avg by (partition) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"} == mm2_source_replication_latency_ms_avg{server=~\".*\", topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (partition) (mm2lag_lag_seconds{topic=~\"app.logs.topic-a\", pipeline=~\".*|\"}), \"m\", \"t\", \"\", \"\"))) * 0)"
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{partition="0"}'
+      value: 7
+    - labels: '{partition="1"}'
+      value: 0
+    - labels: '{partition="2"}'
+      value: 0
+  - expr: (((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 2) * 0 + 10) or (((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 3) * 0 + 3) or (((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 6) * 0 + 2.5) or (((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 4) * 0 + 5) or (((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 1) * 0 + 4) or (((((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 0 or (min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 5) unless on () (max by () (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}))) and on () (sum by () (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side="src", topic=~"app.logs.topic-a", pipeline=~".*|"}[5m]))) > 0)) * 0 + 9) or ((((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 0) unless on () (max by () (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}))) * 0 + 2.7) or ((((min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 0 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 2 or mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"} == 5) or min by () (mm2lag_topic_state{topic=~"app.logs.topic-a", pipeline=~".*|"})) == 5) unless on () (max by () (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}))) * 0 + 2) or (((sum by () (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side="src", topic=~"app.logs.topic-a", pipeline=~".*|"}[5m]))) > 0) and on () (sum by () (max by (topic, partition) (max_over_time(mm2lag_messages_per_second{side="dst", topic=~"app.logs.topic-a", pipeline=~".*|"}[5m]))) == 0)) * 0 + 8) or ((max by () (label_replace(avg by () (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"} == mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"}))) / 1000, "m", "l", "", "") or label_replace(max by () (mm2lag_lag_seconds{topic=~"app.logs.topic-a", pipeline=~".*|"}), "m", "t", "", "")) > 600) * 0 + 7) or ((max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}) > 100000) * 0 + 7) or ((max by () (label_replace(avg by () (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"} == mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"}))) / 1000, "m", "l", "", "") or label_replace(max by () (mm2lag_lag_seconds{topic=~"app.logs.topic-a", pipeline=~".*|"}), "m", "t", "", "")) > 60) * 0 + 6) or ((max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}) > 10000) * 0 + 6) or (((sum by () (max by (topic, partition) (mm2lag_messages_per_second{side="src", topic=~"app.logs.topic-a", pipeline=~".*|"})) == 0) and on () (max by () (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}))) * 0 + 1) or ((max by () (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by () (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"})) * 0) or ((max by () (label_replace(avg by () (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"} == mm2_source_replication_latency_ms_avg{server=~".*", topic=~"app.logs.topic-a", pipeline=~".*|"}))) / 1000, "m", "l", "", "") or label_replace(max by () (mm2lag_lag_seconds{topic=~"app.logs.topic-a", pipeline=~".*|"}), "m", "t", "", ""))) * 0)
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 7
+  - expr: count((((min by (topic) (mm2lag_topic_state{pipeline=~".*|"} == 0 or mm2lag_topic_state{pipeline=~".*|"} == 2 or mm2lag_topic_state{pipeline=~".*|"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~".*|"})) == 0 or (min by (topic) (mm2lag_topic_state{pipeline=~".*|"} == 0 or mm2lag_topic_state{pipeline=~".*|"} == 2 or mm2lag_topic_state{pipeline=~".*|"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~".*|"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~".*|"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~".*|"}, "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~".*|"}) or max by (topic) (mm2_source_record_count{pipeline=~".*|"})), "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * 0 + 1)))) and on (topic) (sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side="src", pipeline=~".*|"}[5m]))) > 0)) or vector(0)
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 1
+  - expr: count((max by (topic) (mm2_source_record_count{pipeline=~".*|"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~".*|"}, "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~".*|"}) or max by (topic) (mm2_source_record_count{pipeline=~".*|"})), "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * 0 + 1)))) or vector(0)
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 6
+  - expr: sum by (topic) (max by (tkey, partition) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~".*|", server=~".*"}, "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~".*|"}) or max by (topic) (mm2_source_record_count{pipeline=~".*|"})), "tkey", "$1", "topic", "(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)"), "tkey", "${1}_${2}", "tkey", "(.*)\\.(.*)")) * 0 + 1))
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{topic="app.logs.topic-a"}'
+      value: 923167
+    - labels: '{topic="x.idle"}'
+      value: 0
+    - labels: '{topic="x.stalled"}'
+      value: 500
+    - labels: '{topic="x.lagging"}'
+      value: 50
+    - labels: '{topic="x.ok"}'
+      value: 3
+  - expr: count(max by (partition) (mm2_source_record_count{topic=~"app.logs.topic-a", pipeline=~".*|"}) or max by (partition) (mm2_consumer_records_lag{topic=~"app.logs.topic-a", pipeline=~".*|"}))
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 3
+  - expr: sum(max by (instance, connector) (mm2_worker_connector_running_task_count{pipeline=~".*|", server=~".*"}))
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 20
+  - expr: sum(max by (pipeline, topic, partition) (mm2_consumer_records_lag{pipeline=~".*|", server=~".*", topic=~"app.logs.topic-a"}))
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 923167
+  - expr: count(count by (instance) (up{job=~"mm2-jmx-.*"} == 1)) or vector(0)
+    eval_time: 2400s
+    exp_samples:
+    - labels: '{}'
+      value: 2

@@ -1,0 +1,39 @@
+# MM2 scrape jobs - paste under scrape_configs: in prometheus.yml, then reload Prometheus
+# (curl -X POST <prometheus>/-/reload, or systemctl reload prometheus).
+# Prometheus in use: ${PROMETHEUS_URL}
+#
+# The dashboards and alerts expect JMX jobs named mm2-jmx-* and the lag job mm2-lag-exporter.
+# If you use other job names, adjust the job=~ matchers in grafana/dashboards and alerts.
+#
+# RULE: scrape each :9404 target ONCE. Once the logs host was in two jobs,
+# which doubled every series and made sum() panels show 2x. The dashboards now use max by()
+# to be safe, but a single job per target is the real fix (docs/PROBLEMS-AND-FIXES.md #10).
+
+  # ---- JMX exporter (:9404), one job per MM2 host
+  - job_name: mm2-jmx-main
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['${MM2_MAIN_HOST}:${JMX_EXPORTER_PORT}']
+        labels: {server: mm2-main, pipeline: msk}
+
+  - job_name: mm2-jmx-logs
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['${MM2_LOGS_HOST}:${JMX_EXPORTER_PORT}']
+        labels: {server: mm2-logs, pipeline: msk}
+
+  - job_name: mm2-jmx-ec2
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['${MM2_EC2_HOST}:${JMX_EXPORTER_PORT}']
+        labels: {server: mm2-ec2, pipeline: ec2}
+
+  # ---- per-partition lag exporter (:9405). It sets pipeline= itself (MM2LAG_PIPELINE),
+  # so do NOT add a pipeline label here.
+  - job_name: mm2-lag-exporter
+    scrape_interval: 60s        # exporter collects every MM2LAG_INTERVAL; faster scrapes add nothing
+    scrape_timeout: 10s
+    static_configs:
+      - targets: ['${MM2_LOGS_HOST}:${LAG_EXPORTER_PORT}', '${MM2_EC2_HOST}:${LAG_EXPORTER_PORT}']
+
+# Alerts: add  rule_files: [mm2-alerts.yml]  and copy prometheus/alerts/mm2-alerts.yml next to prometheus.yml.

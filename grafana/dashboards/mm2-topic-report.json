@@ -1,0 +1,1164 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "MM2 replication source -> target: one row per topic, from the MM2 JMX exporters (:9404) and the MM2 lag exporter (:9405). Click a topic for its partitions.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Partitions",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/mm2-partitions"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "MM2 overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/mm2-replication"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "MM2 JMX exporter targets up, counted once per host even if scraped by two jobs. Expect 3.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "green",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count(count by (instance) (up{job=~\"mm2-jmx-.*\"} == 1)) or vector(0)",
+          "instant": false,
+          "legendFormat": "",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "MM2 JMX exporters up (:9404)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "Lag exporters with both clusters readable and a fresh cycle. Expect 2 (msk on 192.0.2.12, ec2 on 192.0.2.13).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count((min by (instance) (mm2lag_up{pipeline=~\"$pipeline|\"}) == 1) and on (instance) (time() - max by (instance) (mm2lag_collect_timestamp_seconds{pipeline=~\"$pipeline|\"}) < 300)) or vector(0)",
+          "instant": false,
+          "legendFormat": "",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Lag exporters up (:9405)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "Topics with any MM2 JMX metric: source-task metrics or consumer records-lag (all servers).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count((max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) or vector(0)",
+          "instant": false,
+          "legendFormat": "",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Topics: MM2 reporting",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "On both clusters, allowed, source has traffic (5 min), but MM2 has no metrics for it (no source-task metrics, no records-lag).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count((((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 0 or (min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) and on (topic) (sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", pipeline=~\"$pipeline|\"}[5m]))) > 0)) or vector(0)",
+          "instant": false,
+          "legendFormat": "",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Topics: MM2 not reporting",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "In an MM2 allow list and on the source, but not on the target: not replicating.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 2) or vector(0)",
+          "instant": false,
+          "legendFormat": "",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Topics missing on target",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PROMETHEUS_DS_UID"
+      },
+      "description": "STATUS, first match wins: SRC ONLY: MISSING ON TARGET (allowed, on source, not on target) > SRC ONLY: NOT IN ALLOW LIST / SRC ONLY (no allow list) > TARGET ONLY > NOT IN ALLOW LIST (on both, excluded) > MM2 NOT REPORTING (on both, allowed, source has traffic, and MM2 has neither source-task metrics nor consumer records-lag for it) > MM2 NOT REPORTING (src idle) > NOT IN MM2 (exporter has no allow list) > STALLED (source moved, target did not, 5 min) > CRITICAL (latency/TS lag > 10 min or records lag > 100k) > LAGGING (> 60 s or records lag > 10k) > IDLE (no new source messages) > OK. Presence: lag exporter (:9405); MM2 presence and lag: JMX (:9404), matched by topic name, so it works with or without a pipeline label on the JMX targets.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "text",
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "STATUS"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "OK",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "IDLE",
+                        "color": "blue",
+                        "index": 1
+                      },
+                      "2": {
+                        "text": "NOT IN MM2 (no allow list)",
+                        "color": "#6e6e6e",
+                        "index": 2
+                      },
+                      "2.5": {
+                        "text": "SRC ONLY (no allow list)",
+                        "color": "#6e6e6e",
+                        "index": 3
+                      },
+                      "2.7": {
+                        "text": "MM2 NOT REPORTING (src idle)",
+                        "color": "#b48ed6",
+                        "index": 4
+                      },
+                      "3": {
+                        "text": "SRC ONLY: NOT IN ALLOW LIST",
+                        "color": "#6e6e6e",
+                        "index": 5
+                      },
+                      "4": {
+                        "text": "NOT IN ALLOW LIST",
+                        "color": "#8e8e8e",
+                        "index": 6
+                      },
+                      "5": {
+                        "text": "TARGET ONLY",
+                        "color": "yellow",
+                        "index": 7
+                      },
+                      "6": {
+                        "text": "LAGGING",
+                        "color": "orange",
+                        "index": 8
+                      },
+                      "7": {
+                        "text": "CRITICAL",
+                        "color": "red",
+                        "index": 9
+                      },
+                      "8": {
+                        "text": "STALLED",
+                        "color": "dark-red",
+                        "index": 10
+                      },
+                      "9": {
+                        "text": "MM2 NOT REPORTING",
+                        "color": "purple",
+                        "index": 11
+                      },
+                      "10": {
+                        "text": "SRC ONLY: MISSING ON TARGET",
+                        "color": "dark-red",
+                        "index": 12
+                      },
+                      "-1": {
+                        "text": "NO DATA (state only)",
+                        "color": "#4a4a4a",
+                        "index": 99
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 230
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MM2_PARTS"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AVG_LATENCY"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MAX_LATENCY"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AVG_RECORD_AGE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AVG_MSG/S_PER_PART"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL_MSG/S"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL_BYTES/S"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "Bps"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AVG_RECORDS_LAG"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL_RECORDS_LAG"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TS_LAG_MAX"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 600
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TS_LAG_AVG"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BAD_PARTS"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "topic"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 420
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open partitions of ${__value.raw}",
+                    "url": "/d/mm2-partitions/mm2-partitions?var-topic=${__value.raw}&${pipeline:queryparam}&${server:queryparam}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pipeline"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "PIPELINE"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
+      "id": 6,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "STATUS"
+          }
+        ]
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "(((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 2) * 0 + 10)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 3) * 0 + 3)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 6) * 0 + 2.5)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 4) * 0 + 5)\n or (((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 1) * 0 + 4)\n or (((((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 0 or (min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) and on (topic) (sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", pipeline=~\"$pipeline|\"}[5m]))) > 0)) * 0 + 9)\n or ((((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 0) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 2.7)\n or ((((min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 0 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 2 or mm2lag_topic_state{pipeline=~\"$pipeline|\"} == 5) or min by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) == 5) unless on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 2)\n or (((sum by (topic) (max by (topic, partition) (min_over_time(mm2lag_messages_per_second{side=\"src\", pipeline=~\"$pipeline|\"}[5m]))) > 0) and on (topic) (sum by (topic) (max by (topic, partition) (max_over_time(mm2lag_messages_per_second{side=\"dst\", pipeline=~\"$pipeline|\"}[5m]))) == 0)) * 0 + 8)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"} == mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\"$pipeline|\"}), \"m\", \"t\", \"\", \"\")) > 600) * 0 + 7)\n or ((max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)) > 100000) * 0 + 7)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"} == mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\"$pipeline|\"}), \"m\", \"t\", \"\", \"\")) > 60) * 0 + 6)\n or ((max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)) > 10000) * 0 + 6)\n or (((sum by (topic) (max by (topic, partition) (mm2lag_messages_per_second{side=\"src\", pipeline=~\"$pipeline|\"})) == 0) and on (topic) (max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1)))) * 0 + 1)\n or ((max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"}) or max by (topic) (max by (tkey) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1))) * 0)\n or ((max by (topic) (label_replace(avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"} == mm2_source_replication_latency_ms_avg{server=~\"$server\", pipeline=~\"$pipeline|\"}))) / 1000, \"m\", \"l\", \"\", \"\") or label_replace(max by (topic) (mm2lag_lag_seconds{pipeline=~\"$pipeline|\"}), \"m\", \"t\", \"\", \"\"))) * 0)\n or (max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) * 0 - 1)",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count by (topic) (max by (topic, partition) (mm2_source_record_count{pipeline=~\"$pipeline|\", server=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "avg by (topic) (max by (topic, partition) ((mm2_source_replication_latency_ms_avg{pipeline=~\"$pipeline|\", server=~\"$server\"} == mm2_source_replication_latency_ms_avg{pipeline=~\"$pipeline|\", server=~\"$server\"}))) / 1000",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "max by (topic) ((mm2_source_replication_latency_ms_max{pipeline=~\"$pipeline|\", server=~\"$server\"} == mm2_source_replication_latency_ms_max{pipeline=~\"$pipeline|\", server=~\"$server\"})) / 1000",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "avg by (topic) (max by (topic, partition) ((mm2_source_record_age_ms_avg{pipeline=~\"$pipeline|\", server=~\"$server\"} == mm2_source_record_age_ms_avg{pipeline=~\"$pipeline|\", server=~\"$server\"}))) / 1000",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "avg by (topic) (max by (topic, partition) (mm2_source_record_rate{pipeline=~\"$pipeline|\", server=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "sum by (topic) (max by (topic, partition) (mm2_source_record_rate{pipeline=~\"$pipeline|\", server=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "G"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "sum by (topic) (max by (topic, partition) (mm2_source_byte_rate{pipeline=~\"$pipeline|\", server=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "H"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "avg by (topic) (max by (tkey, partition) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "I"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "sum by (topic) (max by (tkey, partition) (label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(mm2_consumer_records_lag{pipeline=~\"$pipeline|\", server=~\"$server\"}, \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * on (tkey) group_left (topic) (topk by (tkey) (1, label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (topic) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) or max by (topic) (mm2_source_record_count{pipeline=~\"$pipeline|\"})), \"tkey\", \"$1\", \"topic\", \"(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\"), \"tkey\", \"${1}_${2}\", \"tkey\", \"(.*)\\\\.(.*)\")) * 0 + 1))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "J"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "max by (topic) (mm2lag_lag_seconds{pipeline=~\"$pipeline|\"})",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "K"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "avg by (topic) (max by (topic, partition) (mm2lag_lag_seconds{pipeline=~\"$pipeline|\"}))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "M"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "count by (topic) (((max by (topic, partition) (mm2lag_status{pipeline=~\"$pipeline|\"}) >= 3) <= 5) or ((max by (topic, partition) (mm2lag_status{pipeline=~\"$pipeline|\"}) >= 8) <= 10))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "N"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "max by (topic) (mm2lag_topic_partitions{pipeline=~\"$pipeline|\", side=\"src\"})",
+          "refId": "O",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": ""
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "max by (topic) (mm2lag_topic_partitions{pipeline=~\"$pipeline|\", side=\"dst\"})",
+          "refId": "P",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": ""
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PROMETHEUS_DS_UID"
+          },
+          "expr": "(max by (topic, pipeline) (mm2lag_topic_state{pipeline=~\"$pipeline|\"}) unless on (topic) (count by (topic) (max by (topic, pipeline) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) > 1)) or label_replace(count by (topic) (max by (topic, pipeline) (mm2lag_topic_state{pipeline=~\"$pipeline|\"})) > 1, \"pipeline\", \"multiple\", \"\", \"\")",
+          "refId": "PL",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": ""
+        }
+      ],
+      "title": "Topic report: all topics on source or target (click a topic to open its partitions page)",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value #PL": true
+            },
+            "indexByName": {
+              "topic": 0,
+              "Value #A": 2,
+              "Value #O": 3,
+              "Value #P": 4,
+              "Value #B": 5,
+              "Value #C": 6,
+              "Value #D": 7,
+              "Value #E": 8,
+              "Value #F": 9,
+              "Value #G": 10,
+              "Value #H": 11,
+              "Value #I": 12,
+              "Value #J": 13,
+              "Value #K": 14,
+              "Value #M": 15,
+              "Value #N": 16,
+              "pipeline": 1
+            },
+            "renameByName": {
+              "Value #A": "STATUS",
+              "Value #B": "MM2_PARTS",
+              "Value #C": "AVG_LATENCY",
+              "Value #D": "MAX_LATENCY",
+              "Value #E": "AVG_RECORD_AGE",
+              "Value #F": "AVG_MSG/S_PER_PART",
+              "Value #G": "TOTAL_MSG/S",
+              "Value #H": "TOTAL_BYTES/S",
+              "Value #I": "AVG_RECORDS_LAG",
+              "Value #J": "TOTAL_RECORDS_LAG",
+              "Value #K": "TS_LAG_MAX",
+              "Value #M": "TS_LAG_AVG",
+              "Value #N": "BAD_PARTS",
+              "Value #O": "SRC_PARTS",
+              "Value #P": "DST_PARTS"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "refresh": "1m",
+  "schemaVersion": 42,
+  "tags": [
+    "mm2",
+    "kafka",
+    "mirrormaker2",
+    "msk"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": ".*",
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PROMETHEUS_DS_UID"
+        },
+        "definition": "label_values({__name__=~\"mm2lag_up|mm2_jvm_heap_used_bytes\"}, pipeline)",
+        "includeAll": true,
+        "label": "Pipeline",
+        "multi": true,
+        "name": "pipeline",
+        "options": [],
+        "query": {
+          "query": "label_values({__name__=~\"mm2lag_up|mm2_jvm_heap_used_bytes\"}, pipeline)",
+          "refId": "pipeline"
+        },
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query",
+        "description": "Replication pipeline: msk = source MSK -> target MSK (main + logs MM2), ec2 = EC2 Kafka -> EC2 Kafka.",
+        "skipUrlSync": false
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PROMETHEUS_DS_UID"
+        },
+        "definition": "label_values(mm2_source_record_count{job=~\"mm2-jmx-.*\"}, server)",
+        "includeAll": true,
+        "label": "MM2 server",
+        "multi": true,
+        "name": "server",
+        "options": [],
+        "query": {
+          "query": "label_values(mm2_source_record_count{job=~\"mm2-jmx-.*\"}, server)",
+          "refId": "server"
+        },
+        "refresh": 1,
+        "regexApplyTo": "value",
+        "sort": 1,
+        "type": "query",
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "MM2 Topic Report",
+  "uid": "mm2-topic-report",
+  "version": 1,
+  "weekStart": ""
+}

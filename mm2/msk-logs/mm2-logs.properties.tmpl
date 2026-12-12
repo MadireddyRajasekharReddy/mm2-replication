@@ -1,0 +1,78 @@
+# ==============================================================================
+# MirrorMaker 2 - pipeline "msk", DEDICATED instance for 4 high-volume log topics
+# Source alias "logs" = AWS MSK region A   --->   Target = AWS MSK region B
+# Host:   ${MM2_LOGS_HOST}   unit: mm2-logs.service
+# Live path: /opt/kafka/config/mm2-logs.properties
+#
+# Generic template: values come from the running instance's startup log
+# (ConsumerConfig / ProducerConfig dumps). Settings marked TODO were not confirmed;
+# review them against your own instance before deploying.
+#
+# Why a separate instance: these topics carry most of the bytes (one of them alone
+# ~4.6 MB/s of 14 KB messages). On the main instance their backlog delayed all the
+# business topics. A separate process gives them their own tasks, heap and network.
+# ==============================================================================
+
+clusters=logs,target
+
+logs.bootstrap.servers=${SOURCE_BOOTSTRAP}
+target.bootstrap.servers=${TARGET_BOOTSTRAP}
+
+logs->target.enabled=true
+target->logs.enabled=false
+target->logs.emit.heartbeats.enabled=false
+
+# The 4 topics (EXAMPLE names; regex-escaped, each matches exactly one name).
+# Example partition counts on the source: topic-a 16, topic-b 4, topic-c 15, topic-d 1.
+logs->target.topics= \
+    app\\.logs\\.topic-a, \
+    app\\.logs\\.topic-b, \
+    app\\.logs\\.topic-c, \
+    app\\.logs\\.topic-d
+logs->target.topics.exclude=.*[\\-\\.]internal, .*\\.replica, __.*
+
+replication.policy.class=org.apache.kafka.connect.mirror.IdentityReplicationPolicy
+
+# One task per partition: 16 + 4 + 15 + 1 = 36 (raised 20 -> 24 -> 36).
+# Re-check this whenever partitions are added on the source.
+tasks.max=36
+
+# A NEW offset-storage topic was used on 2026-12-08 so MM2 started at "latest" and skipped
+# the multi-hour backlog that had built up on one partition (agreed with the team:
+# these are logs, old entries had no value). See docs/PROBLEMS-AND-FIXES.md #1.
+target.offset.storage.topic=mm2-offsets-v2.logs.internal
+logs.consumer.auto.offset.reset=latest
+
+# ---- consumer (reads the source over ~200 ms RTT) - values seen in the startup log
+logs.consumer.receive.buffer.bytes=-1
+logs.consumer.fetch.max.bytes=52428800
+logs.consumer.max.partition.fetch.bytes=52428800
+logs.consumer.max.poll.records=10000
+logs.consumer.request.timeout.ms=120000
+
+# ---- producer (writes the target) - values seen in the startup log
+target.producer.acks=all
+target.producer.enable.idempotence=true
+target.producer.batch.size=524288
+target.producer.linger.ms=50
+target.producer.compression.type=lz4
+target.producer.buffer.memory=67108864
+target.producer.max.request.size=10485760
+target.producer.request.timeout.ms=30000
+
+# ---- TODO (unknown, check live file): group offset sync / checkpoints / heartbeats,
+# admin timeouts, internal topic replication factors. Suggested same as main instance:
+# sync.group.offsets.enabled=true
+# emit.checkpoints.enabled=true
+# offset-syncs.topic.location=target
+# replication.factor=3
+# checkpoints.topic.replication.factor=3
+# heartbeats.topic.replication.factor=3
+# offset-syncs.topic.replication.factor=3
+# offset.storage.replication.factor=3
+# status.storage.replication.factor=3
+# config.storage.replication.factor=3
+# admin.timeout.ms=180000
+
+errors.log.enable=true
+errors.log.include.messages=true

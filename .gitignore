@@ -1,0 +1,6 @@
+build/
+inventory/inventory.env
+*.bak*
+__pycache__/
+*.pyc
+*.tar.gz

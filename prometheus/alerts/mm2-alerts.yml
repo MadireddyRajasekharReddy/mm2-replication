@@ -1,0 +1,65 @@
+# MM2 alert rules (PROPOSED - not deployed yet). Validate: promtool check rules mm2-alerts.yml
+groups:
+  - name: mm2
+    rules:
+      - alert: MM2JmxExporterDown
+        expr: up{job=~"mm2-jmx-.*"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "MM2 JMX exporter down on {{ $labels.instance }} (MM2 may be down too)"
+
+      - alert: MM2LagExporterDown
+        expr: up{job="mm2-lag-exporter"} == 0 or min by (instance) (mm2lag_up) == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "mm2-lag-exporter on {{ $labels.instance }} cannot read a cluster"
+
+      - alert: MM2TaskFailed
+        expr: max by (instance, connector) (mm2_worker_connector_failed_task_count) > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "MM2 {{ $labels.connector }} has failed tasks on {{ $labels.instance }}"
+
+      - alert: MM2PartitionRecordsLagHigh
+        # consumer records-lag works even when mm2_source_* metrics are missing (KAFKA-19168)
+        expr: max by (topic, partition) (mm2_consumer_records_lag) > 100000
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "MM2 {{ $labels.topic }} p{{ $labels.partition }} is {{ $value }} records behind"
+
+      - alert: MM2PartitionTimeLagHigh
+        expr: max by (pipeline, topic, partition) (mm2lag_lag_seconds) > 600
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "MM2 {{ $labels.topic }} p{{ $labels.partition }} lags {{ $value }}s (timestamp based)"
+
+      - alert: MM2TopicMissingOnTarget
+        # allowed by MM2 but not created on the target (state 2 = src only, allowed)
+        expr: max by (pipeline, topic) (mm2lag_topic_state) == 2
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.topic }} is in the {{ $labels.pipeline }} allow list but missing on the target"
+
+      - alert: MM2ReportingTopicsDropped
+        # per-partition MM2 metrics vanish after a task reshuffle (KAFKA-19168): the number
+        # of topics reporting mm2_source_* drops while replication continues.
+        expr: |
+          count by (instance) (count by (instance, topic) (mm2_source_record_count))
+            < 0.8 * max_over_time(count by (instance) (count by (instance, topic) (mm2_source_record_count))[6h:5m])
+        for: 15m
+        labels: {severity: info}
+        annotations:
+          summary: "Fewer topics report mm2_source_* on {{ $labels.instance }}: per-partition dashboards may be empty; a quiet-time MM2 restart restores them"
+
+      - alert: MM2HostOverloaded
+        expr: node_load5 / on(instance) count by (instance) (node_cpu_seconds_total{mode="idle"}) > 3
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Load {{ $value }}x CPUs on {{ $labels.instance }} - check for stray monitor scripts (scripts/mm2-health.sh)"
